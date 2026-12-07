@@ -1,5 +1,35 @@
 [
   {
+    "id_hash": "6732ae88b7bea0c5",
+    "source": "epreselec",
+    "url": "https://spmas.epreselec.com/Ofertas/Ofertas.aspx?idOferta=3383759",
+    "titulo": "Enfermero/a  general o especialista en enfermería del trabajo- Madrid- Temporal [snapshot 3964a2e078]",
+    "fecha": "2026-12-07",
+    "categoria": "otro",
+    "first_seen_at": "2026-12-07T21:33:28.982121",
+    "summary": "Oferta temporal de Enfermero/a general o especialista en Enfermería del Trabajo en Madrid. Publicada en portal epreselec (SPMAS). Sin detalle de requisitos, plazas ni condiciones en el texto capturado.",
+    "is_relevant": true,
+    "relevance_reason": "La oferta es explícitamente para 'Enfermero/a general o especialista en enfermería del trabajo' en Madrid, con contrato temporal. Encaja directamente en la especialidad de Enfermería del Trabajo.",
+    "process_type": "temporal",
+    "organismo": "SPMAS (Servicio de Prevención Mancomunado / empresa cliente no identificada)",
+    "centro": "Madrid",
+    "plazas": 1,
+    "deadline_inscripcion": null,
+    "fecha_publicacion_oficial": "2026-11-27",
+    "tasas_eur": null,
+    "url_bases": null,
+    "url_inscripcion": "https://spmas.epreselec.com/Ofertas/Ofertas.aspx?idOferta=3383759",
+    "requisitos_clave": [
+      "Titulación de Enfermería (Diplomatura/Grado)",
+      "Especialidad en Enfermería del Trabajo (o posibilidad de acceso como Enfermero/a general)"
+    ],
+    "fase": "convocatoria",
+    "next_action": "Acceder a https://spmas.epreselec.com/Ofertas/Ofertas.aspx?idOferta=3383759, registrarse e inscribirse en la oferta para conocer condiciones y plazo.",
+    "confidence": 0.6,
+    "enriched_at": "2026-12-07T21:33:46.706133+00:00",
+    "enriched_version": 6
+  },
+  {
     "id_hash": "ab54aaf5d9fb8026",
     "source": "epreselec",
     "url": "https://spmas.epreselec.com/Ofertas/Ofertas.aspx?idOferta=3381891",
