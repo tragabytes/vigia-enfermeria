@@ -1,6 +1,6 @@
 {
   "total_items": 173,
-  "total_today": 1,
+  "total_today": 0,
   "total_relevant": 160,
   "total_irrelevant": 13,
   "total_enriched": 173,
@@ -13,11 +13,11 @@
     "otro": 83,
     "traslado": 8
   },
-  "days_watching": 225,
+  "days_watching": 226,
   "first_seen_at": "2026-04-26T08:14:47.529556",
-  "last_run_at": "2026-12-07T21:33:57.779765+00:00",
-  "next_run_at": "2026-12-08T08:00:00+00:00",
-  "sources_online": 18,
+  "last_run_at": "2026-12-08T20:11:06.543959+00:00",
+  "next_run_at": "2026-12-09T08:00:00+00:00",
+  "sources_online": 17,
   "sources_total": 20,
   "targets_active": 1,
   "targets_urgent": 0,
