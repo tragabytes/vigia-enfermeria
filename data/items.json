@@ -1,5 +1,35 @@
 [
   {
+    "id_hash": "7c8f641bb3016deb",
+    "source": "epreselec",
+    "url": "https://spmas.epreselec.com/Ofertas/Ofertas.aspx?idOferta=3378689",
+    "titulo": "Enfermero/a general o  Especialista en Enfermería del Trabajo - Madrid (Temporal) [snapshot 3964a2e078]",
+    "fecha": "2026-12-09",
+    "categoria": "otro",
+    "first_seen_at": "2026-12-09T23:10:52.752915",
+    "summary": "Contrato temporal para Enfermero/a general o Especialista en Enfermería del Trabajo en Madrid. Publicado en epreselec (servicio de prevención). Detalle de funciones, requisitos y condiciones no accesible por restricción de dominio.",
+    "is_relevant": true,
+    "relevance_reason": "La oferta está dirigida a Enfermero/a general o Especialista en Enfermería del Trabajo, especialidad directamente relevante para el seguimiento de Laureano. Se ubica en Madrid y es de carácter temporal.",
+    "process_type": "temporal",
+    "organismo": null,
+    "centro": null,
+    "plazas": 1,
+    "deadline_inscripcion": null,
+    "fecha_publicacion_oficial": "2026-11-27",
+    "tasas_eur": null,
+    "url_bases": "https://spmas.epreselec.com/Ofertas/Ofertas.aspx?idOferta=3378689",
+    "url_inscripcion": "https://spmas.epreselec.com/Ofertas/Ofertas.aspx?idOferta=3378689",
+    "requisitos_clave": [
+      "Titulación de Enfermería (DUE/Grado)",
+      "Especialidad en Enfermería del Trabajo o enfermería general (aceptan ambos perfiles)"
+    ],
+    "fase": "convocatoria",
+    "next_action": "Acceder a epreselec.com (oferta 3378689) e inscribirse directamente en la oferta para Madrid (Temporal).",
+    "confidence": 0.55,
+    "enriched_at": "2026-12-09T23:11:09.392962+00:00",
+    "enriched_version": 6
+  },
+  {
     "id_hash": "6732ae88b7bea0c5",
     "source": "epreselec",
     "url": "https://spmas.epreselec.com/Ofertas/Ofertas.aspx?idOferta=3383759",
