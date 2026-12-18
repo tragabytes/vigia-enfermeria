@@ -2,6 +2,8 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**18/12/2026: núcleo v0.17.0 (spec 003 del núcleo).** Nada de contratos temporales sueltos (las bolsas e interinidades públicas siguen), Fraternidad-Muprespa fuera, de SPMAS solo «Empresa cliente», y se acaban las «actualizaciones» repetidas de ePreselec. Qué comprobar en el primer daily: el `tasks.md` de esa spec en vigia-core.
+
 **Estado (14/10/2026).** En producción con vigia-core **v0.15.0** (mira 3 días hacia atrás). Dailies en verde del 1 al 14/10, salvo el 7/10: GitHub devolvió un error 500 al subir el dashboard (fallo suyo, pasajero).
 
 ## Resuelto el 19/10/2026
