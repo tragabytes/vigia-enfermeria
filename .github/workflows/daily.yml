@@ -2,7 +2,10 @@ name: vigia-enfermeria daily
 
 on:
   schedule:
-    # Lunes-viernes a las 09:00 hora España (08:00 UTC en verano, ajustar si necesario)
+    # Lo lanza a las 9:00 (hora de España) un servicio externo por
+    # workflow_dispatch: GitHub arrancaba este horario con 7-13 h de retraso
+    # (oct-dic 2026; D60 de vigia-core). Se queda de respaldo, por si un día
+    # el servicio falla; si corre después, no encuentra nada nuevo.
     - cron: '0 8 * * 1-5'
   workflow_dispatch:
     inputs:
@@ -14,6 +17,12 @@ on:
         description: 'Dry-run (solo imprime, no notifica)'
         type: boolean
         default: false
+
+# Dos dailies a la vez avisarían dos veces de lo mismo y se pisarían la BD:
+# el segundo espera a que acabe el primero.
+concurrency:
+  group: daily
+  cancel-in-progress: false
 
 jobs:
   run:
