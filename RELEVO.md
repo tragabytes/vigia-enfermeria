@@ -2,6 +2,8 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**21/12/2026: núcleo v0.18.1.** CODEM se lee desde su web y no desde sus RSS. Desde el 16/12, el RSS de actualidad fallaba en todos los dailies: el servidor de CODEM tarda más de 90 s en generarlo y su cortafuegos corta con un 504. El listado `codem.es/actualidad` responde en 3 s y cada noticia lleva ya su enlace propio (el RSS daba a todas el mismo, y el enricher no podía leerlas). Trae también la v0.18.0, cuyo campo nuevo viene vacío: a enfermería no le cambia nada. **Por comprobar en el primer daily**: `codem … 0 errores`, la línea `CODEM [actualidad]: N items relevantes (M noticias en el periodo, 1 páginas)` y el probe de `codem` en `ok`. Puede traer noticias de CODEM de días anteriores que el RSS no llegó a leer: es lo perdido, no repeticiones. Detalle: D73-D77 en vigia-core.
+
 **21/12/2026: núcleo v0.17.2.** Si una web contesta con la comprobación anti-robots de Cloudflare, el log, el probe y la issue de salud dicen `bloqueada por el anti-robots de Cloudflare (HTTP N)`; antes decían «Too Many Requests», «Forbidden» o «posible parser roto». A enfermería no le cambia qué se lee. Detalle: D63-D67 en vigia-core.
 
 **19/12/2026: núcleo v0.17.1.** Si Telegram tarda en contestar, cada envío se intenta 3 veces y lo que no sale se reenvía en el siguiente daily marcado «Con retraso»; antes se perdía (el 4/12 y el 16/12 aquí, el 18/12 en docencia). Si un daily sale en rojo con `Telegram no respondió: N mensajes guardados`, no se ha perdido nada. Detalle: D48-D53 en vigia-core.
