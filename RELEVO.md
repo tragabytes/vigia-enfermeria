@@ -2,6 +2,8 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**21/12/2026: núcleo v0.17.2.** Si una web contesta con la comprobación anti-robots de Cloudflare, el log, el probe y la issue de salud dicen `bloqueada por el anti-robots de Cloudflare (HTTP N)`; antes decían «Too Many Requests», «Forbidden» o «posible parser roto». A enfermería no le cambia qué se lee. Detalle: D63-D67 en vigia-core.
+
 **19/12/2026: núcleo v0.17.1.** Si Telegram tarda en contestar, cada envío se intenta 3 veces y lo que no sale se reenvía en el siguiente daily marcado «Con retraso»; antes se perdía (el 4/12 y el 16/12 aquí, el 18/12 en docencia). Si un daily sale en rojo con `Telegram no respondió: N mensajes guardados`, no se ha perdido nada. Detalle: D48-D53 en vigia-core.
 
 **18/12/2026: núcleo v0.17.0 (spec 003 del núcleo).** Nada de contratos temporales sueltos (las bolsas e interinidades públicas siguen), Fraternidad-Muprespa fuera, de SPMAS solo «Empresa cliente», y se acaban las «actualizaciones» repetidas de ePreselec. Qué comprobar en el primer daily: el `tasks.md` de esa spec en vigia-core.
