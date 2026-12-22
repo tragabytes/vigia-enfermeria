@@ -2,7 +2,7 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
-**22/12/2026, noche: panel nuevo para el móvil y núcleo v0.22.1** (spec 005 y D109-D119 del núcleo). La portada enseña convocatorias, no avisos sueltos: qué se puede pedir, cuánto queda y qué ha cambiado desde la última visita.
+**22/12/2026, noche: panel nuevo para el móvil y núcleo v0.22.2** (spec 005 y D109-D120 del núcleo). La portada enseña convocatorias, no avisos sueltos: qué se puede pedir, cuánto queda y qué ha cambiado desde la última visita.
 - **Es el mismo código en los dos bots** y vive en el núcleo (`vigia/panel/`): un arreglo se hace allí, una vez. Lo propio de este bot (nombre, tipos y la pregunta de «¿Cuál me encaja?») está en `panel` de su perfil.
 - **El panel de antes sigue entero** en [`clasico.html`](https://tragabytes.github.io/vigia-enfermeria/clasico.html) (`web/` de este repo) y al final de la Lista hay un enlace.
 - **Republicarlo sin buscar ni avisar**: Actions → daily → Run workflow → «Solo republicar el panel».
