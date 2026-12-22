@@ -1,6 +1,6 @@
 # vigia-enfermeria
 
-Monitor automatizado de convocatorias de **Enfermería del Trabajo** en la administración pública de Madrid. Ejecuta cada día laborable, busca en BOE, BOCM, BOAM, Comunidad de Madrid, Ayuntamiento de Madrid, datos.madrid.es, Canal de Isabel II y CODEM, enriquece los hallazgos con Claude Sonnet 4.6 (tool use sobre la URL real → JSON estructurado con plazas, deadline, organismo, tasas, fase, próxima acción) y envía alertas por Telegram con countdown y CTAs accionables cuando aparece algo nuevo.
+Monitor automatizado de convocatorias de **Enfermería del Trabajo** en la administración pública de Madrid. Ejecuta cada día laborable, busca en BOE, BOCM, Comunidad de Madrid, datos.madrid.es, Canal de Isabel II y CODEM, enriquece los hallazgos con Claude Sonnet 4.6 (tool use sobre la URL real → JSON estructurado con plazas, deadline, organismo, tasas, fase, próxima acción) y envía alertas por Telegram con countdown y CTAs accionables cuando aparece algo nuevo.
 
 El estado se persiste en una BD SQLite en la rama `state` y se publica como JSON en la rama `gh-pages` para alimentar un dashboard web público.
 
@@ -136,19 +136,17 @@ python -m pytest tests/ -v
 |--------|--------|-----------|
 | BOE | API JSON oficial + body HTML inspeccionado por dept relevante | Nacional — convocatorias secciones 2A/2B/3, ministerios estatales con servicio de PRL propio (Interior, Defensa, Ciencia, Hacienda, etc.) |
 | BOCM | XML sumario + descarga PDF | Comunidad de Madrid |
-| BOAM | Stub (Akamai) | Cubierto por BOE 2B + datos.madrid.es |
 | Comunidad de Madrid | Web sede.comunidad.madrid | Portal propio de empleo |
 | CM Ficha Enfermería del Trabajo | Hash-watcher de `comunidad.madrid/empleo/diplomado-enfermeria-trabajo` | Ficha de proceso por categoría profesional (suele actualizarse antes que la convocatoria salga al buscador). Cuerpo limpio del `<article>`, fecha extraída de paths `/docs/assets/YYYY/MM/DD/` |
 | Canal de Isabel II | Tabla web /puestos | Canal Isabel II directamente |
 | CODEM | RSS feed (Empleo + Actualidad) | Colegio de Enfermería de Madrid |
-| Ayuntamiento de Madrid | Stub (Akamai) | Cubierto por BOE 2B + datos.madrid.es |
 | datos.madrid.es | API CKAN | OEPs y procesos selectivos del Ayto. (no geo-bloqueado) |
 | CIEMAT | Listado HTML + extracción de PDFs anexos del propio dominio | Centro de Investigaciones Energéticas, Medioambientales y Tecnológicas (cobertura directa; el HTML BOE de OPIs conjuntas no detalla las plazas) |
 | ISCIII | Hash-watcher de `bolsa-empleo/proceso-selectivo` (snapshot incorporado al título para reusar la deduplicación natural) | Instituto de Salud Carlos III — Servicio de Prevención. El portal no tiene listado dinámico; se monitoriza la única página estable, complementada con keywords ISCIII en BOE/BOCM. |
 | Universidades públicas Madrid | Listados HTML server-side de portales PTGAS | UCM (`convocatorias-vigentes-pas`), UAH (3 listados PAS funcionario/laboral/bolsa), UAM (2 listados funcionario/laboral). UC3M, URJC, UPM pendientes — ver BACKLOG. |
 | Empresas públicas SAP SuccessFactors | Endpoint común `/search/` con HTML server-side y `<tr.data-row>` / `<div.job>` | RENFE (`empleo.renfe.com`), Correos (`empleo.correos.com`), Navantia (`empleo.navantia.es`). |
-| Metro de Madrid | Stub (WAF) | Cubierto por BOE/BOCM |
-| administracion.gob.es | Stub (JS-only) | Cubierto por BOE/BOCM |
+
+BOAM, Ayuntamiento de Madrid, Metro de Madrid y administracion.gob.es no se leen directamente (webs bloqueadas o hechas con JavaScript): lo suyo se busca en BOE, BOCM y datos.madrid.es.
 
 ## Patrones detectados
 
