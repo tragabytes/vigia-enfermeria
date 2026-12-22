@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-22",
+    "commit": "f42eeb0",
+    "kind": "feat",
+    "scope": "",
+    "title": "núcleo v0.20.0, plazas de enfermería sin especialidad y mensaje claro",
+    "body": "Claude-Session: https://claude.ai/code/session_01QaVzAEbG7Pk6LwhD39UdZn"
+  },
+  {
+    "date": "2026-12-22",
+    "commit": "91512fb",
+    "kind": "ci",
+    "scope": "",
+    "title": "workflow para probar la IA con unas convocatorias, sin guardar ni avisar",
+    "body": "Claude-Session: https://claude.ai/code/session_01QaVzAEbG7Pk6LwhD39UdZn"
+  },
+  {
     "date": "2026-12-19",
     "commit": "e340c81",
     "kind": "ci",
@@ -14,21 +30,5 @@
     "scope": "",
     "title": "relanzar comprobaciones",
     "body": ""
-  },
-  {
-    "date": "2026-10-16",
-    "commit": "58ff721",
-    "kind": "ci",
-    "scope": "",
-    "title": "checkout@v5 y setup-python@v6 (Node 24)",
-    "body": "Solo cambian el runtime a Node 24; la persistencia de credenciales que usa"
-  },
-  {
-    "date": "2026-10-14",
-    "commit": "096e12e",
-    "kind": "fix",
-    "scope": "web",
-    "title": "etiqueta del modelo para enriched_version >= 2",
-    "body": "El dashboard solo reconocía las versiones 1 y 2 del enricher; con la 6"
   }
 ]
