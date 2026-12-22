@@ -1,0 +1,63 @@
+name: probar IA
+
+# Pregunta a la IA por unas convocatorias y enseña su respuesta en el log. No
+# guarda nada ni avisa por Telegram. Sirve para probar un cambio de prompt antes
+# de publicarlo: la clave de la API solo está en GitHub.
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'Direcciones de la convocatoria (BOE u otra web oficial), separadas por espacios'
+        required: true
+      nucleo:
+        description: 'Rama o etiqueta de vigia-core que se prueba'
+        default: main
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Instalar el núcleo
+        env:
+          NUCLEO: ${{ inputs.nucleo }}
+        run: pip install -q "vigia-core @ git+https://github.com/tragabytes/vigia-core@${NUCLEO}"
+
+      - name: Preguntar
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          URLS: ${{ inputs.urls }}
+        run: |
+          cat > /tmp/probar.py <<'PY'
+          import logging, os, re
+          from datetime import date
+
+          import requests
+
+          from vigia import enricher
+          from vigia.config import USER_AGENT
+          from vigia.extractor import extract
+          from vigia.sources._html import extract_clean_text
+          from vigia.sources.base import RawItem
+
+          logging.basicConfig(level=logging.WARNING)
+          items = []
+          for url in os.environ["URLS"].split():
+              html = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=40).text
+              m = re.search(r"<h3 class=\"documento-tit\">(.*?)</h3>|<title>(.*?)</title>", html, re.S)
+              titulo = re.sub(r"\s+", " ", (m.group(1) or m.group(2)) if m else url).strip()
+              item = extract(RawItem("boe", url, titulo, date.today(), extract_clean_text(html)))
+              print("PASA EL FILTRO" if item else "NO PASA EL FILTRO", "|", titulo[:120], "|", url)
+              if item:
+                  items.append(item)
+          for i in enricher.enrich(items):
+              print("\n", i.url, "\n  interesa:", i.is_relevant, "|", i.relevance_reason,
+                    "\n  ", i.process_type, "|", i.plazas, "plazas |", i.organismo, "\n  ", i.summary)
+          PY
+          python /tmp/probar.py
