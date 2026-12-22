@@ -1,6 +1,6 @@
 # CLAUDE.md — vigia-enfermeria
 
-Bot de **Enfermería del Trabajo** en la administración pública de Madrid: cada día laborable busca convocatorias, las resume con IA, avisa por Telegram y publica un dashboard (<https://tragabytes.github.io/vigia-enfermeria>). Es el bot original de vigia y un **repo fino**: todo el pipeline, las fuentes y hasta su perfil viven en [vigia-core](https://github.com/tragabytes/vigia-core), que se instala por etiqueta.
+Bot de **Enfermería del Trabajo** en la administración pública de Madrid (y, desde el 22/12/2026, plazas de enfermería sin especialidad que no sean de hospital, centro de salud ni residencia): cada día laborable busca convocatorias, las resume con IA, avisa por Telegram y publica un dashboard (<https://tragabytes.github.io/vigia-enfermeria>). Es el bot original de vigia y un **repo fino**: todo el pipeline, las fuentes y hasta su perfil viven en [vigia-core](https://github.com/tragabytes/vigia-core), que se instala por etiqueta.
 
 | Fichero | Para qué |
 |---|---|

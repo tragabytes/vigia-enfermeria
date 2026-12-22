@@ -2,7 +2,15 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
-**22/12/2026: núcleo v0.19.0 (revisión nocturna, spec 004 del núcleo).** El BOCM abre por fin los anuncios de empleo de los ayuntamientos (en 2026, ninguno de 5.051: la plaza fija de Getafe llegó 20 días tarde), lee también los sábados y va de uno en uno con 10 s de pausa. Los plazos «N días hábiles» los cuenta el código. Un aviso no se da por enviado hasta que Telegram lo acepta, y una fuente que lleva 3 días sin leerse abre una issue asignada a Laureano. **Por comprobar en el primer daily**: `bocm … 0 errores` y que el run dura entre 2 y 8 minutos más. **Apagado, lo decide Laureano**: mensaje claro, varias especialidades y seguimiento tras el plazo (`specs/004-revision-nocturna/ejemplos.md` del núcleo). Detalle: D78-D91 en vigia-core.
+**22/12/2026: núcleo v0.20.0, lo que pidió Laureano** (D93-D98 del núcleo):
+- **Plazas de enfermería sin especialidad** (como las del gabinete médico del Congreso): llegan si son en la Comunidad de Madrid y no son de hospital, centro de salud, urgencias ni residencia.
+- **Mensaje claro**: título legible, un bloque por proceso, el plazo arriba.
+- Ya no se descartan las convocatorias que nombran varias especialidades, y un proceso se sigue 365 días después de cerrar el plazo.
+- **Calendario del Canal de Isabel II**: el primer aviso traerá el listado definitivo de notas de la convocatoria 245, publicado desde el 11/11.
+- **Por comprobar** en el daily del 23/12: el formato nuevo y `canal_isabel_ii_calendario 1 raw items, 0 errores`.
+- **Para otra sesión**: la oposición EGOA Sanidad y Consumo en el prompt (cierra el 21/1/2027) y la clave de InfoJobs.
+
+**22/12/2026: núcleo v0.19.0 (revisión nocturna, spec 004 del núcleo).** El BOCM abre por fin los anuncios de empleo de los ayuntamientos (en 2026, ninguno de 5.051: la plaza fija de Getafe llegó 20 días tarde), lee también los sábados y va de uno en uno con 10 s de pausa. Los plazos «N días hábiles» los cuenta el código. Un aviso no se da por enviado hasta que Telegram lo acepta, y una fuente que lleva 3 días sin leerse abre una issue asignada a Laureano. **Por comprobar en el primer daily**: `bocm … 0 errores` y que el run dura entre 2 y 8 minutos más. Detalle: D78-D91 en vigia-core.
 
 **21/12/2026: núcleo v0.18.1.** CODEM se lee desde su web y no desde sus RSS. Desde el 16/12, el RSS de actualidad fallaba en todos los dailies: el servidor de CODEM tarda más de 90 s en generarlo y su cortafuegos corta con un 504. El listado `codem.es/actualidad` responde en 3 s y cada noticia lleva ya su enlace propio (el RSS daba a todas el mismo, y el enricher no podía leerlas). Trae también la v0.18.0, cuyo campo nuevo viene vacío: a enfermería no le cambia nada. **Por comprobar en el primer daily**: `codem … 0 errores`, la línea `CODEM [actualidad]: N items relevantes (M noticias en el periodo, 1 páginas)` y el probe de `codem` en `ok`. Puede traer noticias de CODEM de días anteriores que el RSS no llegó a leer: es lo perdido, no repeticiones. Detalle: D73-D77 en vigia-core.
 
