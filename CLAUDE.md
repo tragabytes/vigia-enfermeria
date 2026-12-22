@@ -10,7 +10,7 @@ Bot de **Enfermería del Trabajo** en la administración pública de Madrid (y, 
 | [vigia-core: `MANTENIMIENTO.md`](https://github.com/tragabytes/vigia-core/blob/main/MANTENIMIENTO.md) | Ver producción, leer un run, publicar el núcleo y actualizar este bot |
 | `requirements.txt` | La versión del núcleo que usa este bot |
 | `vigia_enfermeria/__main__.py` | Arranque: fija el perfil antes de importar el pipeline |
-| `web/` | El dashboard (copia también en vigia-docencia: un arreglo aquí suele tocar allí) |
+| `web/` | El panel **de antes** (`clasico.html`). El de portada vive en el núcleo, `vigia/panel/`, y es el mismo en los dos bots |
 | `tests/` | Solo el smoke del perfil; la suite del pipeline está en el núcleo |
 | [`historico/`](historico/) | Plan original, plan maestro, backlog e incidentes hasta octubre de 2026. **Registro, no plan vivo**; guarda notas útiles de cómo es cada web y por qué se decidió cada cosa |
 

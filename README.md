@@ -171,7 +171,7 @@ tests/
 utils/
   test_telegram.py
 web/                        # frontend del dashboard (se publica en gh-pages)
-  index.html
+  clasico.html              # el panel de antes; el nuevo (index.html) lo pone vigia-core
   app.js
   styles.css
 .github/workflows/

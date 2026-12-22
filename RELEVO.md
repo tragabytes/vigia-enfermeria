@@ -2,6 +2,15 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**22/12/2026, noche: panel nuevo para el móvil y núcleo v0.22.1** (spec 005 y D109-D119 del núcleo). La portada enseña convocatorias, no avisos sueltos: qué se puede pedir, cuánto queda y qué ha cambiado desde la última visita.
+- **Es el mismo código en los dos bots** y vive en el núcleo (`vigia/panel/`): un arreglo se hace allí, una vez. Lo propio de este bot (nombre, tipos y la pregunta de «¿Cuál me encaja?») está en `panel` de su perfil.
+- **El panel de antes sigue entero** en [`clasico.html`](https://tragabytes.github.io/vigia-enfermeria/clasico.html) (`web/` de este repo) y al final de la Lista hay un enlace.
+- **Republicarlo sin buscar ni avisar**: Actions → daily → Run workflow → «Solo republicar el panel».
+- **Volver al de antes**: en `web/`, renombrar `clasico.html` a `index.html` y quitar del `daily.yml` el paso «Añadir el panel del núcleo».
+- Los avisos de Telegram llevan un enlace más, «Ver en el panel», a su convocatoria. La promoción interna de la Comunidad ya no se mezcla con el turno libre.
+- ⚠️ **Sin saldo en la API de Claude desde las 16:03 del 22/12** (lo que quedaba se acabó probando las fichas del panel). Hasta que Laureano recargue en <https://platform.claude.com/settings/billing>, el daily busca y avisa igual, pero **sin resumen y sin que la IA descarte nada: llegará más ruido**. La EGOA espera a la IA hasta el 28/12; si sigue sin saldo, llega ese día sin resumen. En el log se ve como `credit balance is too low`. Al recargar, lo pendiente se resume solo y el panel escribe sus títulos cortos; no hay que tocar nada.
+- **Por comprobar** en el daily del 23/12: `Panel exportado: N procesos vivos` en el log y que los enlaces «Ver en el panel» abren la suya.
+
 **22/12/2026, tarde: núcleo v0.21.0** (D99-D108 del núcleo):
 - **EGOA, especialidad Sanidad y Consumo**: ya es relevante (31 plazas, cierra el 21/1/2027). Estaba guardada como descartada, así que el siguiente daily se la vuelve a preguntar a la IA.
 - **La promoción interna no se descarta**; el resumen empieza por «Solo promoción interna».
@@ -47,7 +56,7 @@ Por orden. Lo de la lista larga de abajo sigue vivo, pero esto va primero.
 2. **Medir la tasa de plazos de inscripción** que saca el enricher (29 % en junio). Si sigue baja, los recordatorios de «cierra en 3 días» fallan. *Medio.*
 
 **Necesitan una decisión de Laureano antes:**
-3. **Dashboard en el móvil**: primero maquetas para elegir.
+3. ~~**Dashboard en el móvil**~~ Hecho el 22/12/2026 (spec 005 del núcleo).
 4. **`/seguir` un proceso concreto**: el diseño está en `historico/BACKLOG.md`.
 5. **Desactivar `isciii` y `las_rozas`**, que solo meten ruido en los logs.
 
@@ -62,7 +71,7 @@ Sacados de `historico/BACKLOG.md`, `historico/PLAN_MAESTRO.md`, `historico/PLAN.
 
 ### Mejoras
 - **Medir y subir la tasa de plazos de inscripción extraídos** (~29 % en junio; hay una mejora en v0.4.3 sin medir). *Medio.*
-- **Dashboard en el móvil**: rediseñar «Base de datos histórica» (tarjetas, filtros plegables). El backlog pide hacer antes una maqueta con Laureano. *Medio.*
+- ~~**Dashboard en el móvil**~~ (hecho el 22/12/2026, spec 005 del núcleo): rediseñar «Base de datos histórica» (tarjetas, filtros plegables). El backlog pide hacer antes una maqueta con Laureano. *Medio.*
 - **Decidir si se desactivan `isciii` y `las_rozas`** para quitar ruido de los logs. *Pequeño, decisión de Laureano.*
 
 ### Ideas grandes (sin decidir)
