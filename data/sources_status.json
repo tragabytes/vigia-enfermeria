@@ -1,38 +1,11 @@
 [
   {
-    "name": "administracion_gob",
-    "url": null,
-    "status": "skipped",
-    "code": null,
-    "detail": "fuente sin probe_url (stub o cobertura delegada)",
-    "last_probe_at": "2026-12-22T08:12:28.960136+00:00",
-    "total_hits": 0
-  },
-  {
     "name": "aena",
     "url": "https://empleo.aena.es/empleo/PFSrv?accion=inicio",
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-22T08:12:28.960136+00:00",
-    "total_hits": 0
-  },
-  {
-    "name": "ayuntamiento_madrid",
-    "url": null,
-    "status": "skipped",
-    "code": null,
-    "detail": "fuente sin probe_url (stub o cobertura delegada)",
-    "last_probe_at": "2026-12-22T08:12:28.960136+00:00",
-    "total_hits": 0
-  },
-  {
-    "name": "boam",
-    "url": null,
-    "status": "skipped",
-    "code": null,
-    "detail": "fuente sin probe_url (stub o cobertura delegada)",
-    "last_probe_at": "2026-12-22T08:12:28.960136+00:00",
+    "last_probe_at": "2026-12-22T15:39:50.245599+00:00",
     "total_hits": 0
   },
   {
@@ -41,17 +14,21 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-22T08:12:28.960136+00:00",
-    "total_hits": 17
+    "last_probe_at": "2026-12-22T15:39:50.245599+00:00",
+    "total_hits": 18,
+    "leida_hoy": true
   },
   {
     "name": "boe",
     "url": "https://boe.es/datosabiertos/",
-    "status": "ok",
-    "code": 200,
-    "detail": "",
-    "last_probe_at": "2026-12-22T08:12:28.960136+00:00",
-    "total_hits": 16
+    "status": "error",
+    "code": null,
+    "detail": "HTTPSConnectionPool(host='boe.es', port=443): Max retries exceeded with url: /datosabiertos/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='boe.es', port=443) at 0x7f5e53b9ae90>, 'Connection to boe.es timed out. (connect timeout=10)'))",
+    "last_probe_at": "2026-12-22T15:39:50.245599+00:00",
+    "total_hits": 16,
+    "dias_fallando": 1,
+    "fallando_desde": "2026-12-22",
+    "ultimo_error": "2026-12-19: HTTPSConnectionPool(host='boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261219 (Caused by ConnectTimeoutError(<HTTPSConnection(host='boe.es', port=443) at 0x7f3d804e48d0>, 'Connection to boe.es timed out. (connect timeout=20)'))"
   },
   {
     "name": "canal_isabel_ii",
@@ -59,8 +36,18 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-22T08:12:28.960136+00:00",
+    "last_probe_at": "2026-12-22T15:39:50.245599+00:00",
     "total_hits": 1
+  },
+  {
+    "name": "canal_isabel_ii_calendario",
+    "url": "https://www.convocatoriascanaldeisabelsegunda.es/calendario-245",
+    "status": "ok",
+    "code": 200,
+    "detail": "",
+    "last_probe_at": "2026-12-22T15:39:50.245599+00:00",
+    "total_hits": 1,
+    "leida_hoy": true
   },
   {
     "name": "ciemat",
@@ -68,7 +55,7 @@
     "status": "unknown",
     "code": null,
     "detail": "sin probe en este run",
-    "last_probe_at": "2026-12-22T08:12:28.960136+00:00",
+    "last_probe_at": "2026-12-22T15:39:50.245599+00:00",
     "total_hits": 2
   },
   {
@@ -77,8 +64,9 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-22T08:12:28.960136+00:00",
-    "total_hits": 31
+    "last_probe_at": "2026-12-22T15:39:50.245599+00:00",
+    "total_hits": 31,
+    "leida_hoy": true
   },
   {
     "name": "codem",
@@ -86,8 +74,9 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-22T08:12:28.960136+00:00",
-    "total_hits": 4
+    "last_probe_at": "2026-12-22T15:39:50.245599+00:00",
+    "total_hits": 4,
+    "leida_hoy": true
   },
   {
     "name": "comunidad_madrid",
@@ -95,8 +84,9 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-22T08:12:28.960136+00:00",
-    "total_hits": 54
+    "last_probe_at": "2026-12-22T15:39:50.245599+00:00",
+    "total_hits": 55,
+    "leida_hoy": true
   },
   {
     "name": "datos_madrid",
@@ -104,8 +94,9 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-22T08:12:28.960136+00:00",
-    "total_hits": 2
+    "last_probe_at": "2026-12-22T15:39:50.245599+00:00",
+    "total_hits": 2,
+    "leida_hoy": true
   },
   {
     "name": "epreselec",
@@ -113,7 +104,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-22T08:12:28.960136+00:00",
+    "last_probe_at": "2026-12-22T15:39:50.245599+00:00",
     "total_hits": 56
   },
   {
@@ -122,38 +113,30 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-22T08:12:28.960136+00:00",
+    "last_probe_at": "2026-12-22T15:39:50.245599+00:00",
     "total_hits": 0
   },
   {
     "name": "isciii",
     "url": "https://www.isciii.es/bolsa-empleo/proceso-selectivo",
     "status": "error",
-    "code": null,
-    "detail": "HTTPSConnectionPool(host='www.isciii.es', port=443): Read timed out. (read timeout=10)",
-    "last_probe_at": "2026-12-22T08:12:28.960136+00:00",
+    "code": 503,
+    "detail": "Service Unavailable",
+    "last_probe_at": "2026-12-22T15:39:50.245599+00:00",
     "total_hits": 0,
-    "dias_fallando": 1,
-    "fallando_desde": "2026-12-22",
-    "ultimo_error": "HTTPSConnectionPool(host='www.isciii.es', port=443): Read timed out. (read timeout=10)"
+    "leida_hoy": true
   },
   {
     "name": "las_rozas",
     "url": "https://www.lasrozas.es/el-ayuntamiento/Convocatorias-en-plazo",
-    "status": "ok",
+    "status": "error",
     "code": 200,
-    "detail": "",
-    "last_probe_at": "2026-12-22T08:12:28.960136+00:00",
-    "total_hits": 0
-  },
-  {
-    "name": "metro_madrid",
-    "url": null,
-    "status": "skipped",
-    "code": null,
-    "detail": "fuente sin probe_url (stub o cobertura delegada)",
-    "last_probe_at": "2026-12-22T08:12:28.960136+00:00",
-    "total_hits": 0
+    "detail": "HTTP OK pero el selector no devolvió elementos (posible parser roto)",
+    "last_probe_at": "2026-12-22T15:39:50.245599+00:00",
+    "total_hits": 0,
+    "dias_fallando": 1,
+    "fallando_desde": "2026-12-22",
+    "ultimo_error": "la página llegó sin ninguna convocatoria"
   },
   {
     "name": "rtve",
@@ -161,8 +144,9 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-22T08:12:28.960136+00:00",
-    "total_hits": 2
+    "last_probe_at": "2026-12-22T15:39:50.245599+00:00",
+    "total_hits": 2,
+    "leida_hoy": true
   },
   {
     "name": "sap_successfactors",
@@ -170,16 +154,19 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-22T08:12:28.960136+00:00",
+    "last_probe_at": "2026-12-22T15:39:50.245599+00:00",
     "total_hits": 2
   },
   {
     "name": "universidades_madrid",
     "url": "https://www.ucm.es/convocatorias-vigentes-pas",
-    "status": "ok",
+    "status": "error",
     "code": 200,
-    "detail": "",
-    "last_probe_at": "2026-12-22T08:12:28.960136+00:00",
-    "total_hits": 3
+    "detail": "content-check falló: HTTPSConnectionPool(host='www.uam.es', port=443): Max retries exceeded with url: /uam/ptgas/listado-concursos-oposiciones-bolsas-personal-funcionario (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.uam.es', port=443) at 0x7f5e42e3d150>, 'Connection to www.uam.es timed out. (connect timeout=15)'))",
+    "last_probe_at": "2026-12-22T15:39:50.245599+00:00",
+    "total_hits": 3,
+    "dias_fallando": 1,
+    "fallando_desde": "2026-12-22",
+    "ultimo_error": "UAM https://www.uam.es/uam/ptgas/listado-concursos-oposiciones-bolsas-personal-funcionario: HTTPSConnectionPool(host='www.uam.es', port=443): Max retries exceeded with url: /uam/ptgas/listado-concursos-oposiciones-bolsas-personal-funcionario (Caused by ConnectTimeoutError(<HTTPSConnection(host='www."
   }
 ]

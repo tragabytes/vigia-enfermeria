@@ -135,15 +135,16 @@
     "id": "T-10",
     "name": "Canal de Isabel II",
     "desc": "Canal de Isabel II — SP Mancomunado",
-    "hits": 2,
-    "active": false,
+    "hits": 3,
+    "active": true,
     "nearest_deadline": null,
     "days_until": null,
     "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
       "511a52df34c5193f",
-      "ab2b2dbb861bc605"
+      "ab2b2dbb861bc605",
+      "507cf1d5fba21147"
     ]
   },
   {
@@ -504,14 +505,15 @@
     "id": "T-39",
     "name": "EGOA Sanidad y Consumo",
     "desc": "Escala de Gestión de Organismos Autónomos, esp. Sanidad y Consumo (Min. Sanidad) — incluye Área de Enfermería abierta a Diplomatura/Grado en Enfermería",
-    "hits": 1,
-    "active": false,
-    "nearest_deadline": null,
-    "days_until": null,
+    "hits": 2,
+    "active": true,
+    "nearest_deadline": "2027-01-22",
+    "days_until": 31,
     "urgent": false,
-    "latest_phase": "examen",
+    "latest_phase": "convocatoria",
     "item_ids": [
-      "2a6a69249db8974b"
+      "2a6a69249db8974b",
+      "20110007d2158385"
     ]
   },
   {
