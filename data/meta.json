@@ -1,6 +1,6 @@
 {
   "total_items": 190,
-  "total_today": 2,
+  "total_today": 0,
   "total_relevant": 175,
   "total_irrelevant": 15,
   "total_enriched": 190,
@@ -15,13 +15,13 @@
   },
   "days_watching": 239,
   "first_seen_at": "2026-04-26T08:14:47.529556",
-  "last_run_at": "2026-12-21T17:43:43.363015+00:00",
-  "next_run_at": "2026-12-22T08:00:00+00:00",
+  "last_run_at": "2026-12-22T08:12:28.960136+00:00",
+  "next_run_at": "2026-12-23T08:00:00+00:00",
   "sources_online": 18,
   "sources_total": 20,
   "targets_active": 1,
   "targets_urgent": 0,
   "targets_total": 43,
   "version": "0.4.0",
-  "commit": "e4e6075"
+  "commit": "fe5c7c0"
 }
