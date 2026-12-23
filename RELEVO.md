@@ -2,6 +2,9 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**23/12/2026, tarde: núcleo v0.24.0** (spec 006, fase 1; D123-D129 del núcleo): cada aviso, recordatorio y ficha del panel empieza diciendo si puede apuntarse: 🟢 puedes, 🟡 no lo sé seguro, ⚪️ ya no. Lo que ya estaba cerrado al verlo va en una línea al final.
+- **Por comprobar** el 24/12: que **no** llega «Cierra mañana» de la oposición de la Comunidad (acaba el 28/12 y es solo para aprobados) y que San Fernando de Henares sale hasta el 11/1/2027.
+
 **23/12/2026: núcleo v0.23.0** (D121 del núcleo): lo que cuenta la fuente se guarda hasta que la IA lo resume. Daily del 23/12 leído: llegaron la EGOA y Las Rozas, y la issue #58 está cerrada.
 - **Por comprobar** el 24/12: que se lee el BOCM (el 23/12 no conectó) y que se resume la plaza de San Fernando de Henares.
 
