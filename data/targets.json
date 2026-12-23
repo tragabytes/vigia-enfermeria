@@ -136,11 +136,11 @@
     "name": "Canal de Isabel II",
     "desc": "Canal de Isabel II — SP Mancomunado",
     "hits": 3,
-    "active": true,
+    "active": false,
     "nearest_deadline": null,
     "days_until": null,
     "urgent": false,
-    "latest_phase": "convocatoria",
+    "latest_phase": "calificacion",
     "item_ids": [
       "511a52df34c5193f",
       "ab2b2dbb861bc605",
@@ -166,13 +166,15 @@
     "id": "T-12",
     "name": "Las Rozas",
     "desc": "Ayto. de Las Rozas — Corredor A-6",
-    "hits": 0,
-    "active": false,
+    "hits": 1,
+    "active": true,
     "nearest_deadline": null,
     "days_until": null,
     "urgent": false,
-    "latest_phase": null,
-    "item_ids": []
+    "latest_phase": "admitidos_provisional",
+    "item_ids": [
+      "caff9bb224551e73"
+    ]
   },
   {
     "id": "T-13",
@@ -507,8 +509,8 @@
     "desc": "Escala de Gestión de Organismos Autónomos, esp. Sanidad y Consumo (Min. Sanidad) — incluye Área de Enfermería abierta a Diplomatura/Grado en Enfermería",
     "hits": 2,
     "active": true,
-    "nearest_deadline": "2027-01-22",
-    "days_until": 31,
+    "nearest_deadline": "2027-01-21",
+    "days_until": 29,
     "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
