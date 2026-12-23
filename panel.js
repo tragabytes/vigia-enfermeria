@@ -1,7 +1,8 @@
 /* Panel de vigia (spec 005). Sin dependencias.
    Lee panel.json, procesos.json y, solo si hacen falta, cerrados.json.
-   Los datos traen fechas; los días y el estado se calculan aquí, con el día de
-   hoy en Madrid: así un panel abierto el domingo no enseña los días del viernes. */
+   Cada proceso trae lo que se dice de él hasta cada día (`dice`, vigia/porque.py);
+   aquí se elige con el día de hoy en Madrid y se cuentan los días: así un panel
+   abierto el domingo no enseña los del viernes. */
 (() => {
 'use strict';
 const $ = (id) => document.getElementById(id);
@@ -46,17 +47,12 @@ const recuerda = (k, d) => { try { return JSON.parse(localStorage.getItem(`${LLA
 /* ---------- datos ---------- */
 let CFG = {}, VIVOS = [], CERRADOS = null, fijos = [], mios = [], desde = null;
 
-// Lo mismo que `estado()` en vigia/procesos.py: si cambia uno, cambia el otro.
-function estado(p) {
-  if ((p.pide || '') >= HOY) return 'abierta';
-  if ((p.sin_fecha_hasta || '') >= HOY) return 'sinfecha';
-  if (p.oep && p.vive >= HOY) return 'venir';
-  return p.vive >= HOY && (p.publico || p.tramite) ? 'marcha' : 'cerrada';
-}
+const tramo = (p) => p.dice.find((t) => !t.h || t.h >= HOY) || p.dice[p.dice.length - 1];
 const grupo = (p) => (p.estado === 'sinfecha' ? 'abierta' : p.estado);
 function prepara(p) {
-  p.estado = estado(p);
-  p.fecha = p.estado === 'abierta' ? p.pide : p.estado === 'marcha' && (p.tramite || '') >= HOY ? p.tramite : null;
+  const t = tramo(p);
+  p.estado = t.e; p.color = { si: 'si', nolose: 'duda' }[t.k] || 'otro';
+  p.frase = t.d; p.manda = t.m; p.fecha = t.f || null;
   p.dias = p.fecha ? faltan(p.fecha) : null;
   p.nuevo = !!desde && p.visto > desde;
   p.encaja = mios.length > 0 && (p.encaje || []).some((k) => mios.includes(k));
@@ -80,25 +76,21 @@ const cargaCerrados = () => (pidiendo = pidiendo || trae('cerrados').then((l) =>
 const novedad = (p) => ((p.pasos || []).length > 1 ? `Cambio: ${p.pasos[0].t}` : `Nueva, publicada ${hace(p.movido)}.`);
 function cifra(p) {
   if (p.estado === 'sinfecha') return p.sin_cierre ? ['∞', 'sin cierre'] : ['—', 'sin fecha'];
+  if (p.estado === 'nolose') return ['?', 'no lo sé'];
   if (p.dias === 0) return ['Hoy', p.estado === 'abierta' ? 'cierra' : 'acaba', 'fecha'];
   if (p.dias != null) return [p.dias, p.dias === 1 ? 'día' : 'días'];
   if (p.estado === 'venir' && p.plazas) return [p.plazas, p.plazas === 1 ? 'plaza' : 'plazas'];
-  if (p.estado === 'cerrada' && p.pide) return [corta(p.pide), 'cerró', 'fecha'];
+  // Con un solo paso no ha cambiado nada: lo que cuenta es cuándo cerró.
+  if (p.pide && (p.estado === 'cerrada' || (p.pasos || []).length < 2)) return [corta(p.pide), 'cerró', 'fecha'];
   return [corta(p.movido), 'último cambio', 'fecha'];
 }
-function ahora(p) {
-  if (p.estado === 'abierta') return p.dias === 0 ? 'Hoy es el último día para pedirla.' : `Se puede pedir hasta el ${larga(p.pide)}.`;
-  if (p.estado === 'sinfecha') return p.sin_cierre ? 'Se puede pedir en cualquier momento.' : `No dice hasta cuándo. Publicada ${hace(p.movido)}.`;
-  if (p.estado === 'marcha' && p.fecha) return `Hasta el ${larga(p.fecha)}, solo para quien ya está en el proceso.`;
-  if (p.estado === 'venir') return 'Plazas aprobadas. Falta que salga la convocatoria.';
-  if (p.pide) return `El plazo para pedirla acabó el ${larga(p.pide)}.`;
-  return p.estado === 'marcha' ? 'No hay ningún plazo abierto.' : `Sin cambios desde el ${larga(p.movido)}.`;
-}
+// La misma frase que en el aviso de Telegram.
+const ahora = (p) => [h('b', null, p.frase[0]), ` ${p.frase[1]}`];
 const sitio = (p) => {
   const q = p.quien || '', l = p.lugar || '';
   return !l || llano(q).includes(llano(l.split(',')[0])) ? q : [q, l].filter(Boolean).join(' · ');
 };
-const nodoCifra = (p) => { const [n, u, c] = cifra(p); return h('span', { class: `cifra ${p.estado}` }, h('b', { class: c }, String(n)), u); };
+const nodoCifra = (p) => { const [n, u, c] = cifra(p); return h('span', { class: `cifra ${p.color}` }, h('b', { class: c }, String(n)), u); };
 
 /* ---------- texto tecleado ----------
    El bloque verde ocupa el hueco de la letra que viene y las recién escritas se
@@ -183,15 +175,16 @@ function lluvia() {
 
 /* ---------- radar ---------- */
 let filtro = 'abierta', sel = null, vista = 'radar', arranque = true;
-const FILTROS = [['abierta', 'Abiertas'], ['marcha', 'En marcha'], ['venir', 'Por venir']];
+const FILTROS = [['abierta', 'Abiertas'], ['nolose', 'No lo sé'], ['marcha', 'En marcha'], ['venir', 'Por venir']];
 
 function titular() {
   const L = GRUPO(filtro), con = L.filter((p) => p.dias != null).sort(porFecha), n = con.length;
   if (filtro === 'venir') return `${num(L.length, 'proceso aprobado', 'procesos aprobados')} sin convocar todavía.`;
+  if (filtro === 'nolose') return L.length === 1 ? 'Hay una que no sé si se puede pedir.' : `Hay ${L.length} que no sé si se pueden pedir.`;
   if (filtro === 'marcha') {
     const u = [...L].sort((a, b) => (a.movido < b.movido ? 1 : -1))[0];
-    const plazos = !VIVOS.some((p) => p.estado === 'abierta');
-    return `${plazos ? 'Ningún plazo abierto hoy' : num(L.length, 'proceso en marcha', 'procesos en marcha')}. Lo último: ${u.corto}, ${hace(u.movido)}.`;
+    const nada = !GRUPO('abierta').length && !GRUPO('nolose').length;
+    return `${nada ? 'Ningún plazo abierto hoy' : num(L.length, 'proceso en marcha', 'procesos en marcha')}. Lo último: ${u.corto}, ${hace(u.movido)}.`;
   }
   if (!L.length) return 'Nada que pedir hoy.';
   if (!n) return `${L.length === 1 ? 'Una se puede' : L.length + ' se pueden'} pedir, sin fecha de cierre.`;
@@ -199,17 +192,18 @@ function titular() {
   const cuando = p.dias === 0 ? 'hoy' : p.dias === 1 ? 'mañana' : `en ${p.dias} días`;
   return `${n} con plazo abierto. ${pronto > 1 ? pronto + ' cierran esta semana.' : `${n > 1 ? 'La primera, ' + p.corto + ',' : p.corto} cierra ${cuando}.`}`;
 }
-// Distancia al centro: días que quedan o, en lo que está en marcha, días desde el último cambio.
+// Distancia al centro: días que quedan o, si no se cuentan, días desde el último cambio.
+const alReves = () => ['marcha', 'nolose'].includes(filtro);
 function radio(p) {
-  const d = filtro === 'marcha' ? -faltan(p.movido) : p.dias;
+  const d = alReves() ? -faltan(p.movido) : p.dias;
   if (d == null || filtro === 'venir') return 88;
   return d <= 7 ? 13 + Math.max(0, d) * 3.6 : d <= 30 ? 43 + (d - 7) * 1.08 : Math.min(86, 73 + (d - 30) * .07);
 }
 function pintaRadar() {
   const L = GRUPO(filtro), caja = $('radar'), W = caja.clientWidth, z = W / 200, P = $('puntos');
   if (!W) return; // escondido: se pinta al volver
-  $('cerca').textContent = filtro === 'marcha' ? 'hace 7 días' : filtro === 'venir' ? '' : '7 días';
-  $('lejos').textContent = filtro === 'marcha' ? 'hace 30 días' : filtro === 'venir' ? '' : '30 días';
+  $('cerca').textContent = alReves() ? 'hace 7 días' : filtro === 'venir' ? '' : '7 días';
+  $('lejos').textContent = alReves() ? 'hace 30 días' : filtro === 'venir' ? '' : '30 días';
   for (const id of ['cerca', 'lejos']) $(id).hidden = filtro === 'venir';
   const t = performance.now() / 1000; $('barrido').style.animationDelay = `${-(t % 10)}s`;
   [...L].sort(porFecha).forEach((p, i) => {
@@ -219,7 +213,7 @@ function pintaRadar() {
   const peso = (p) => (p === sel ? 3 : p.dias != null && p.dias <= 7 ? 2 : 1);
   P.replaceChildren(...L.map((p) => {
     const d = [0, 10, 13, 15][peso(p)];
-    const e = h('span', { class: `punto ${p.estado}${p.estado !== 'sinfecha' ? ' lleno' : ''}${p.nuevo ? ' nuevo' : ''}${p === sel ? ' sel' : ''}${mios.length && !p.encaja ? ' otro' : ''}` });
+    const e = h('span', { class: `punto ${p.color}${['sinfecha', 'nolose'].includes(p.estado) ? '' : ' lleno'}${p.nuevo ? ' nuevo' : ''}${p === sel ? ' sel' : ''}${mios.length && !p.encaja ? ' ajeno' : ''}` });
     e.style.cssText = `left:${p.x}px;top:${p.y}px;width:${d}px;height:${d}px;animation-delay:${-(((t - ((p.a + 90) % 360) / 36) % 10 + 10) % 10)}s`;
     return e;
   }));
@@ -256,7 +250,7 @@ function pintaRadar() {
 function pintaFiltros() {
   const F = FILTROS.map(([g, t]) => [g, t, GRUPO(g).length]).filter(([, , n]) => n);
   $('filtros').hidden = F.length < 2;
-  $('filtros').replaceChildren(...F.map(([g, t, n]) => h('button', { type: 'button', 'aria-pressed': String(g === filtro), onclick: () => filtra(g) }, `${t} ${n}`)));
+  $('filtros').replaceChildren(...F.map(([g, t, n]) => h('button', { type: 'button', 'aria-pressed': String(g === filtro), onclick: () => filtra(g) }, h('b', null, String(n)), t)));
 }
 function filtra(g) {
   if (g === filtro) return;
@@ -316,15 +310,16 @@ function pintaLista() {
   const A = (f) => (p) => !fijo(p) && p.estado === 'abierta' && f(p.dias), E = (s) => (p) => !fijo(p) && p.estado === s;
   const B = [
     ['Fijadas', '', [...vivos, ...cerr].filter(fijo)],
-    ['Cierran esta semana', 'abierta', vivos.filter(A((d) => d <= 7))],
-    ['Cierran en un mes', 'abierta', vivos.filter(A((d) => d > 7 && d <= 30))],
-    ['Más adelante', 'abierta', vivos.filter(A((d) => d > 30))],
-    ['Sin fecha de cierre', 'sinfecha', vivos.filter(E('sinfecha'))],
-    ['En marcha', 'marcha', vivos.filter(E('marcha'))],
-    ['Por venir', 'venir', vivos.filter(E('venir'))],
-    ['Cerradas', 'cerrada', q.length || verCerradas ? [...vivos.filter(E('cerrada')), ...cerr.filter((p) => !fijo(p))] : []],
+    ['Cierran esta semana', 'si', vivos.filter(A((d) => d <= 7))],
+    ['Cierran en un mes', 'si', vivos.filter(A((d) => d > 7 && d <= 30))],
+    ['Más adelante', 'si', vivos.filter(A((d) => d > 30))],
+    ['Sin fecha de cierre', 'si', vivos.filter(E('sinfecha'))],
+    ['No lo sé seguro', 'duda', vivos.filter(E('nolose'))],
+    ['En marcha', 'otro', vivos.filter(E('marcha'))],
+    ['Por venir', 'otro', vivos.filter(E('venir'))],
+    ['Cerradas', 'otro', q.length || verCerradas ? [...vivos.filter(E('cerrada')), ...cerr.filter((p) => !fijo(p))] : []],
   ].filter((b) => b[2].length);
-  B.forEach((b) => b[2].sort(b[1] === 'cerrada' ? (a, c) => (a.movido < c.movido ? 1 : -1) : porFecha));
+  B.forEach((b) => b[2].sort(b[0] === 'Cerradas' ? (a, c) => (a.movido < c.movido ? 1 : -1) : porFecha));
   const partes = B.map(([t, c, L]) => h('section', null, h('h2', { class: c }, `${t} (${L.length})`), L.map((p) => fila(p, L))));
   if (!B.length) partes.push(h('p', { class: 'nota' }, CERRADOS || !q.length ? 'Nada con esas palabras. Prueba con otra o cambia el filtro.' : 'Buscando en las cerradas…'));
   if (!q.length && !verCerradas) partes.push(h('button', { type: 'button', class: 'mas', onclick: () => { verCerradas = true; pintaLista(); } }, 'Ver las cerradas'));
@@ -421,13 +416,13 @@ function pintaDetalle(p) {
   ].filter(Boolean).flat();
   const h1 = h('h1', { tabindex: '-1' }), pin = p.ids.some((x) => fijos.includes(x));
   const pasos = h('ol', { id: 'pasos' }, p.sigue && p.estado === 'marcha' && h('li', { class: 'espera' }, h('span', { class: 'f' }, 'Lo siguiente suele ser'), h('span', { class: 't' }, p.sigue)),
-    (p.pasos || []).map((x, j) => h('li', { class: j ? '' : `ultimo ${p.estado}` }, h('time', { datetime: x.f }, corta(x.f)),
+    (p.pasos || []).map((x, j) => h('li', { class: j ? '' : `ultimo ${p.color}` }, h('time', { datetime: x.f }, corta(x.f)),
       enlace(x.u) ? h('a', { class: 't', href: x.u, target: '_blank', rel: 'noopener' }, x.t) : h('span', { class: 't' }, x.t))));
   const hoja = h('div', { id: 'hoja', class: 'corre' }, h1, h('div', { class: 'quien' }, sitio(p)),
-    h('div', { class: `grande ${p.estado}` }, h('b', { class: c }, String(n)), h('span', null, p.dias > 0 ? (p.estado === 'abierta' ? `${u} para pedirla` : `${u} de plazo`) : u)),
+    h('div', { class: `grande ${p.color}` }, h('b', { class: c }, String(n)), h('span', null, p.dias > 0 ? (p.estado === 'abierta' ? `${u} para pedirla` : `${u} de plazo`) : u)),
     h('p', { class: 'ahora' }, ahora(p)),
-    p.calculado && p.fecha && h('p', { class: 'calculada' }, 'Fecha calculada a partir de la publicación: confírmala en la convocatoria.'),
-    viva && p.accion && h('p', { class: 'texto' }, ...conEnlaces(p.accion)),
+    p.frase[1].includes('(calculado)') && h('p', { class: 'calculada' }, 'Sale de contar los días desde que se publicó: confírmala en la convocatoria.'),
+    p.manda && h('p', { class: 'texto' }, ...conEnlaces(p.manda)),
     p.resumen && h('p', { class: 'texto' }, p.resumen),
     datos.length > 0 && h('dl', null, datos), pasos);
   const fijar = h('button', { type: 'button', 'aria-pressed': String(pin), onclick: () => {
@@ -561,7 +556,7 @@ async function empieza() {
   VIVOS = L.map(prepara);
   const nuevos = VIVOS.filter((p) => p.nuevo && p.estado !== 'cerrada').sort(porVisto), plazo = GRUPO('abierta').filter((p) => p.dias != null);
   const movido = [...GRUPO('marcha')].sort((a, b) => (a.movido < b.movido ? 1 : -1))[0];
-  sel = nuevos.find((p) => p.estado === 'abierta') || nuevos[0] || plazo[0] || movido || GRUPO('abierta')[0] || GRUPO('venir')[0] || null;
+  sel = nuevos.find((p) => p.estado === 'abierta') || nuevos[0] || plazo[0] || GRUPO('nolose')[0] || movido || GRUPO('abierta')[0] || GRUPO('venir')[0] || null;
   filtro = sel ? grupo(sel) : 'abierta';
   $('busca').placeholder = VIVOS[0] ? `Ej.: ${(plazo[0] || VIVOS[0]).corto}` : '';
   const primera = !sessionStorage.getItem(LLAVE);
