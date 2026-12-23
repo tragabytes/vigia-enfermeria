@@ -2,6 +2,9 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**23/12/2026: núcleo v0.23.0** (D121 del núcleo): lo que cuenta la fuente se guarda hasta que la IA lo resume. Daily del 23/12 leído: llegaron la EGOA y Las Rozas, y la issue #58 está cerrada.
+- **Por comprobar** el 24/12: que se lee el BOCM (el 23/12 no conectó) y que se resume la plaza de San Fernando de Henares.
+
 **22/12/2026, noche: panel nuevo para el móvil y núcleo v0.22.3** (spec 005 y D109-D120 del núcleo). La portada enseña convocatorias, no avisos sueltos: qué se puede pedir, cuánto queda y qué ha cambiado desde la última visita.
 - **Es el mismo código en los dos bots** y vive en el núcleo (`vigia/panel/`): un arreglo se hace allí, una vez. Lo propio de este bot (nombre, tipos y la pregunta de «¿Cuál me encaja?») está en `panel` de su perfil.
 - **El panel de antes sigue entero** en [`clasico.html`](https://tragabytes.github.io/vigia-enfermeria/clasico.html) (`web/` de este repo) y al final de la Lista hay un enlace.
