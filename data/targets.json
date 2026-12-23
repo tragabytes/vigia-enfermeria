@@ -167,7 +167,7 @@
     "name": "Las Rozas",
     "desc": "Ayto. de Las Rozas — Corredor A-6",
     "hits": 1,
-    "active": true,
+    "active": false,
     "nearest_deadline": null,
     "days_until": null,
     "urgent": false,
