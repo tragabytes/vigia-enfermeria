@@ -2,6 +2,11 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**24/12/2026, noche: núcleo v0.27.0** (spec 006, fase 4; D145-D149 del núcleo): cada aviso de Telegram lleva una cita plegada, «¿Por qué me llega?», con el motivo a la vista. Al tocarla sale el resto y, si hay una frase guardada, «Enséñamelo en el anuncio», que la abre en el panel. Los recordatorios de cierre también la llevan.
+- **No llegan más mensajes**: rehechos los de verdad desde el 1 de septiembre, 24 y 24.
+- **El panel también cambia**: «Hoy…» cuenta todo lo que se avisó. Seis respuestas; la del Canal de Isabel II del 22/12 hablaba de abril y su aviso, del listado de notas.
+- **Por comprobar** en el primer daily con avisos: que la cita llega plegada y que «Enséñamelo» abre su ficha.
+
 **24/12/2026, tarde: núcleo v0.26.0** (spec 006, fase 3; D141-D144 del núcleo): en cada ficha del panel, «¿Por qué me llega?» enseña las frases del anuncio que cuentan y dice por qué llega, cuándo salió y qué hacer ahora.
 - **Aquí solo cambia la versión**: los motivos de este bot están en el perfil por defecto del núcleo.
 - **El BOCM que no conteste**, que desde GitHub son muchos días, se nombra en «¿Se ha leído todo?» y se vuelve a pedir hasta diez días.
