@@ -146,7 +146,18 @@ nav svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-wi
 dl { margin: 18px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 14px; border-top: 1px solid var(--raya); padding-top: 14px; }
 dt { color: var(--tenue); font-size: 14px; } dd { margin: 0; color: var(--claro); overflow-wrap: anywhere; }
 dd div + div { margin-top: 6px; }
-dd a { display: inline-block; min-height: 32px; margin-right: 18px; }
+dd > a { display: inline-block; min-height: 32px; margin-right: 18px; }
+/* Lo leído en las bases: se toca el dato y baja la frase de donde sale. */
+.bases { margin-top: 18px; font-size: 14px; color: var(--tenue); overflow-wrap: anywhere; }
+.bases + dl { margin-top: 10px; }
+.ojo { margin-top: 10px; padding-left: 12px; border-left: 2px solid var(--ambar); color: var(--ambar); }
+summary { display: grid; grid-template-columns: minmax(0, 1fr) 18px; gap: 8px; padding: 6px 0; margin: -6px 0 0; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '+'; align-self: start; width: 18px; text-align: center; color: var(--verde); transition: transform .8s var(--suave); }
+details[open] > summary::after { transform: rotate(135deg); }
+dd i { font-style: normal; color: var(--tenue); }
+q { display: block; margin: 2px 0 12px; padding-left: 12px; border-left: 2px solid var(--verde); font-size: 14px; line-height: 1.45; color: var(--texto); quotes: '«' '»'; }
+details[open] > q { animation: frase 1.1s var(--suave) both; }
 #pasos { position: relative; list-style: none; margin: 26px 0 0; padding: 0; }
 #pasos::before { content: ''; position: absolute; left: 10px; top: 10px; bottom: 26px; width: 2px; background: var(--borde); transform-origin: top; animation: crece 2.4s var(--suave); }
 #pasos li { position: relative; padding: 0 0 20px 38px; }
@@ -166,16 +177,17 @@ dd a { display: inline-block; min-height: 32px; margin-right: 18px; }
 /* iPhone con las barras de Safari a la vista (664 px) y teléfonos bajos: el
    radar cede sitio para que la tarjeta y su botón se vean sin desplazar. */
 @media (max-height: 700px) {
-  #titular { font-size: 18px; } #radar { width: min(100%, clamp(180px, calc(100dvh - 432px), 236px)); }
+  #titular { font-size: 18px; } #radar { width: min(100%, clamp(180px, calc(100dvh - 454px), 236px)); }
   #ficha h2 { -webkit-line-clamp: 2; }
   #ficha .quien { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #ficha .ahora { margin: 7px 0 10px; } #ficha .dos { display: none; }
+  #ficha .ahora { margin: 7px 0 10px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  #ficha .dos { display: none; }
   .mandos { position: sticky; bottom: 0; background: #081108; }
 }
 @media (max-height: 600px) {
   #titular { font-size: 16px; }
   #radar { width: min(100%, clamp(160px, calc(100dvh - 398px), 236px)); }
-  #ficha .ahora { margin: 4px 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #ficha .ahora { margin: 4px 0 8px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
 
 @media (max-width: 340px) and (max-height: 600px) { #ficha .quien { display: none; } }
@@ -196,6 +208,7 @@ dd a { display: inline-block; min-height: 32px; margin-right: 18px; }
 }
 
 @keyframes entra { from { opacity: 0; transform: translateY(10px); } }
+@keyframes frase { from { opacity: 0; transform: translateY(-8px); border-color: transparent; } }
 @keyframes abre { from { opacity: 0; transform: translateX(24px); } }
 @keyframes sale { to { opacity: 0; transform: translateX(24px); } }
 @keyframes gira { to { transform: rotate(360deg); } }

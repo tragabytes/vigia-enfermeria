@@ -13,9 +13,9 @@
     "otro": 95,
     "traslado": 8
   },
-  "days_watching": 241,
+  "days_watching": 242,
   "first_seen_at": "2026-04-26T08:14:47.529556",
-  "last_run_at": "2026-12-24T08:11:03.046587+00:00",
+  "last_run_at": "2026-12-24T11:33:22.525755+00:00",
   "next_run_at": "2026-12-25T08:00:00+00:00",
   "sources_online": 13,
   "sources_total": 17,
@@ -23,5 +23,5 @@
   "targets_urgent": 0,
   "targets_total": 43,
   "version": "0.4.0",
-  "commit": "2dbf699"
+  "commit": "0bb28f4"
 }

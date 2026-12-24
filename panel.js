@@ -401,6 +401,14 @@ function cierra() {
 function conEnlaces(t) {
   return t.split(/(https?:\/\/[^\s)]+[^\s).,;]|[\w.+-]+@[\w-]+\.[\w.-]*\w)/).map((x, i) => (i % 2 ? h('a', x.includes('@') && !/^http/.test(x) ? { href: `mailto:${x}` } : { href: x, target: '_blank', rel: 'noopener' }, x) : x));
 }
+// Lo leído en las bases: cada dato se abre y enseña la frase de donde sale. Si no se ha
+// podido decir en corto, el principio de la frase.
+const sinHttp = (t) => t.replace(/https?:\/\//g, '').replace(/\/(?=[\s).,;]|$)/g, '');
+function leido(d, t) {
+  const dice = t || d.t || `«${d.f[0].length > 70 ? `${d.f[0].slice(0, 60).replace(/\s+\S*$/, '')}…` : d.f[0]}»`;
+  return h('details', null, h('summary', null, h('span', null, sinHttp(dice), d.s && h('i', null, ` · ${d.s}`))),
+    ...d.f.map((x) => h('q', null, ...conEnlaces(x))));
+}
 function pintaDetalle(p) {
   const D = $('detalle'), otro = visto !== p;
   visto = p; const [n, u, c] = cifra(p), i = cola ? cola.indexOf(p) : -1;
@@ -408,10 +416,15 @@ function pintaDetalle(p) {
   const dato = (t, ...v) => v.some(Boolean) && [h('dt', null, t), h('dd', null, ...v)];
   const viva = p.estado === 'abierta' || p.estado === 'sinfecha';
   const principal = (viva && enlace(p.inscripcion)) ? ['Inscribirme', p.inscripcion] : p.url ? ['Convocatoria', p.url] : p.bases ? ['Bases', p.bases] : null;
+  const L = p.leido || {}, euros = p.tasa != null && (p.tasa ? `${p.tasa.toFixed(2).replace('.00', '').replace('.', ',')} €` : 'Gratis');
+  const sinLeer = p.sin_leer && (viva || p.estado === 'venir' || p.color === 'duda');
   const datos = [
     dato('Plazas', p.estado !== 'venir' && p.plazas && String(p.plazas)),
-    dato('Tasa', p.tasa != null && (p.tasa ? `${String(p.tasa).replace('.', ',')} €` : 'Gratis')),
-    dato('Piden', ...(p.requisitos || []).map((r) => h('div', null, r))),
+    dato('Piden', ...(L.exige ? L.exige.map((x) => leido(x)) : (p.requisitos || []).map((r) => h('div', null, r)))),
+    dato('Tasa', L.tasa ? leido(L.tasa, euros) : euros),
+    dato('Se pide', p.manda && L.donde && leido(L.donde)),
+    dato('Examen', ...(L.examen || []).map((x) => leido(x))),
+    dato('Después', L.siguiente && leido(L.siguiente, L.siguiente.t && `saldrá ${L.siguiente.t}`)),
     dato('Enlaces', p.url && principal && principal[1] !== p.url && fuera('Convocatoria', p.url), principal && principal[1] !== p.bases && fuera('Bases', p.bases)),
   ].filter(Boolean).flat();
   const h1 = h('h1', { tabindex: '-1' }), pin = p.ids.some((x) => fijos.includes(x));
@@ -422,9 +435,14 @@ function pintaDetalle(p) {
     h('div', { class: `grande ${p.color}` }, h('b', { class: c }, String(n)), h('span', null, p.dias > 0 ? (p.estado === 'abierta' ? `${u} para pedirla` : `${u} de plazo`) : u)),
     h('p', { class: 'ahora' }, ahora(p)),
     p.frase[1].includes('(calculado)') && h('p', { class: 'calculada' }, 'Sale de contar los días desde que se publicó: confírmala en la convocatoria.'),
-    p.manda && h('p', { class: 'texto' }, ...conEnlaces(p.manda)),
+    p.ojo && h('p', { class: 'ojo' }, p.ojo),
+    p.manda && !(L.donde && L.donde.t) && h('p', { class: 'texto' }, ...conEnlaces(p.manda)),
     p.resumen && h('p', { class: 'texto' }, p.resumen),
-    datos.length > 0 && h('dl', null, datos), pasos);
+    sinLeer && h('p', { class: 'bases' }, 'No he leído las bases: ', fuera(p.sin_leer.t, p.sin_leer.u) || p.sin_leer.t, '.'),
+    p.leido && h('p', { class: 'bases' }, 'He leído las bases. Toca un dato y verás la frase de donde sale.'),
+    datos.length > 0 && h('dl', null, datos),
+    p.generales && h('p', { class: 'bases' }, 'Remiten a otras que no he leído: ', fuera(p.generales.t, p.generales.u) || p.generales.t, '.'),
+    pasos);
   const fijar = h('button', { type: 'button', 'aria-pressed': String(pin), onclick: () => {
     const ya = p.ids.some((x) => fijos.includes(x));
     fijos = ya ? fijos.filter((x) => !p.ids.includes(x)) : [...fijos, p.id];
