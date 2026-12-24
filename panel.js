@@ -12,6 +12,7 @@ const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', '
 const SEMANA = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 const GLIFOS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホ0123456789';
 const ESTELA = ['#dcffd2', '#bdffac', '#98ff80', '#6dff4d', '#4dff2b'];
+const KANA = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎ0123456789'; // de media anchura: caben en el hueco de una letra
 
 /* ---------- piezas ---------- */
 function h(tag, at, ...hijos) {
@@ -43,6 +44,7 @@ const hace = (f) => { const n = -faltan(f); return n <= 0 ? 'hoy' : n === 1 ? 'a
 let LLAVE = 'vigia';
 const guarda = (k, v) => { try { localStorage.setItem(`${LLAVE}.${k}`, JSON.stringify(v)); } catch (e) { /* modo privado */ } };
 const recuerda = (k, d) => { try { return JSON.parse(localStorage.getItem(`${LLAVE}.${k}`)) ?? d; } catch (e) { return d; } };
+const yaEntro = () => { try { return sessionStorage.getItem(LLAVE); } catch (e) { return null; } };
 
 /* ---------- datos ---------- */
 let CFG = {}, VIVOS = [], CERRADOS = null, fijos = [], mios = [], desde = null;
@@ -63,8 +65,8 @@ const porFecha = (a, b) => (a.dias ?? 999) - (b.dias ?? 999) || (a.movido < b.mo
 const porOrden = (a, b) => (b.encaja - a.encaja) || porFecha(a, b);
 const GRUPO = (g) => VIVOS.filter((p) => grupo(p) === g).sort(porOrden);
 const busca = (id) => [...VIVOS, ...(CERRADOS || [])].find((p) => p.id === id || (p.ids || []).includes(id));
-async function trae(n) {
-  const r = await fetch(`data/${n}.json`, { cache: 'no-cache' });
+async function trae(n, sello) {
+  const r = await fetch(`data/${n}.json${sello || ''}`, { cache: 'no-cache' });
   if (!r.ok) throw new Error(`${n}: ${r.status}`);
   return r.json();
 }
@@ -124,7 +126,7 @@ addEventListener('pointerdown', () => [...escribiendo.values()].forEach((x) => {
 function firma() {
   const e = $('marca'), { nombre, errata, queda } = CFG, F = [];
   e.replaceChildren(h('span', { class: 'sr' }, nombre), h('span', { 'aria-hidden': 'true' }, nombre));
-  if (QUIETO || sessionStorage.getItem(LLAVE)) return;
+  if (QUIETO || yaEntro()) return;
   let t = ''; const v = e.lastChild; v.className = 'tec'; v.textContent = '';
   for (const c of errata) F.push([t += c, 60]);
   F[F.length - 1][1] = 450;
@@ -139,7 +141,7 @@ function firma() {
 }
 
 /* ---------- lluvia ---------- */
-let brisa = 0;
+let brisa = 0, calma = 1;
 function lluvia() {
   const cv = $('lluvia'), c = cv.getContext('2d'), P = 15, L = 17;
   let W, H, K = [], t0 = 0;
@@ -153,9 +155,9 @@ function lluvia() {
     K.length = n; pinta();
   };
   const pinta = () => {
-    c.clearRect(0, 0, W, H); brisa *= .96;
+    c.clearRect(0, 0, W, H); brisa *= .96; calma += ((enPorque ? .25 : 1) - calma) * .05;
     K.forEach((k, i) => {
-      const F = k.f * (1 + brisa * .9);
+      const F = k.f * (1 + brisa * .9) * calma;
       for (let j = 0; j < L; j++) {
         const y = Math.floor(k.y / 16) * 16 - j * 16;
         if (y < 0 || y > H + 16) continue;
@@ -333,6 +335,13 @@ const PREGUNTAS = {
   cambio: '¿Qué ha cambiado desde mi última visita?', encaja: '¿Cuál me encaja?',
   pronto: '¿Qué fechas vienen en lo que está en marcha?', leido: '¿Se ha leído todo?',
 };
+// Lo que no se ha podido leer: fuentes enteras, o números sueltos del BOE y del BOCM.
+const menos = (F) => {
+  const enteras = F.filter((f) => !f.faltan).length, numeros = F.flatMap((f) => f.faltan || []).length;
+  return `Todo menos ${[enteras && `${num(enteras, 'fuente', 'fuentes')} de ${CFG.fuentes}`, numeros && num(numeros, 'boletín', 'boletines')].filter(Boolean).join(' y ')}.`;
+};
+const falta = (f) => (!f.faltan ? `${f.nombre} no se lee desde el ${larga(f.desde)}.`
+  : `No se ha podido leer el ${f.nombre} ${f.faltan.length === 1 ? `del ${larga(f.desde)}` : `de ${f.faltan.length} días: ${f.faltan.map(corta).join(', ').replace(/, ([^,]*)$/, ' y $1')}`}.`);
 const conFecha = () => GRUPO('marcha').filter((p) => p.fecha).sort(porFecha);
 const porVisto = (a, b) => (a.visto < b.visto ? 1 : -1);
 function pregunta(k) {
@@ -357,8 +366,8 @@ function pregunta(k) {
     filas = L.map((p, i) => fila(p, L, ahora(p), i));
   } else if (k === 'leido') {
     const F = CFG.fallan || [], tarde = sinLeer();
-    dice = tarde ? `No. La última lectura es del ${larga(CFG.leido)}.` : F.length ? `Todo menos ${num(F.length, 'fuente', 'fuentes')} de ${CFG.fuentes}.` : `Sí, las ${CFG.fuentes} fuentes.${CFG.leido ? ` Última lectura: ${larga(CFG.leido)}.` : ''}`;
-    filas = F.map((f) => h('p', { class: 'linea' }, `${f.nombre}: sin leerse desde el ${larga(f.desde)}.`));
+    dice = tarde ? `No. La última lectura es del ${larga(CFG.leido)}.` : F.length ? menos(F) : `Sí, las ${CFG.fuentes} fuentes.${CFG.leido ? ` Última lectura: ${larga(CFG.leido)}.` : ''}`;
+    filas = F.map((f) => h('p', { class: 'linea' }, falta(f), f.faltan && ' Se pide otra vez en la próxima lectura.'));
   }
   brisa = Math.max(brisa, .5);
   $('voz').hidden = !dice; escribe($('voz'), dice, 1000, true); hablando = performance.now() + Math.min(1000, dice.length * 34);
@@ -409,15 +418,16 @@ function leido(d, t) {
   return h('details', null, h('summary', null, h('span', null, sinHttp(dice), d.s && h('i', null, ` · ${d.s}`))),
     ...d.f.map((x) => h('q', null, ...conEnlaces(x))));
 }
+const fuera = (t, url, clase) => enlace(url) && h('a', { class: clase, href: url, target: '_blank', rel: 'noopener' }, t);
+const viva = (p) => p.estado === 'abierta' || p.estado === 'sinfecha';
+const faltanBases = (p) => p.sin_leer && (viva(p) || p.estado === 'venir' || p.color === 'duda');
+const alli = (p) => ((viva(p) && enlace(p.inscripcion)) ? ['Inscribirme', p.inscripcion] : p.url ? ['Convocatoria', p.url] : p.bases ? ['Bases', p.bases] : null);
 function pintaDetalle(p) {
   const D = $('detalle'), otro = visto !== p;
-  visto = p; const [n, u, c] = cifra(p), i = cola ? cola.indexOf(p) : -1;
-  const fuera = (t, url, clase) => enlace(url) && h('a', { class: clase, href: url, target: '_blank', rel: 'noopener' }, t);
+  visto = p; enPorque = false; const [n, u, c] = cifra(p), i = cola ? cola.indexOf(p) : -1;
   const dato = (t, ...v) => v.some(Boolean) && [h('dt', null, t), h('dd', null, ...v)];
-  const viva = p.estado === 'abierta' || p.estado === 'sinfecha';
-  const principal = (viva && enlace(p.inscripcion)) ? ['Inscribirme', p.inscripcion] : p.url ? ['Convocatoria', p.url] : p.bases ? ['Bases', p.bases] : null;
+  const principal = alli(p);
   const L = p.leido || {}, euros = p.tasa != null && (p.tasa ? `${p.tasa.toFixed(2).replace('.00', '').replace('.', ',')} €` : 'Gratis');
-  const sinLeer = p.sin_leer && (viva || p.estado === 'venir' || p.color === 'duda');
   const datos = [
     dato('Plazas', p.estado !== 'venir' && p.plazas && String(p.plazas)),
     dato('Piden', ...(L.exige ? L.exige.map((x) => leido(x)) : (p.requisitos || []).map((r) => h('div', null, r)))),
@@ -435,10 +445,11 @@ function pintaDetalle(p) {
     h('div', { class: `grande ${p.color}` }, h('b', { class: c }, String(n)), h('span', null, p.dias > 0 ? (p.estado === 'abierta' ? `${u} para pedirla` : `${u} de plazo`) : u)),
     h('p', { class: 'ahora' }, ahora(p)),
     p.frase[1].includes('(calculado)') && h('p', { class: 'calculada' }, 'Sale de contar los días desde que se publicó: confírmala en la convocatoria.'),
+    p.porque && h('button', { type: 'button', class: 'porque', onclick: () => porQue(p) }, '¿Por qué me llega?'),
     p.ojo && h('p', { class: 'ojo' }, p.ojo),
     p.manda && !(L.donde && L.donde.t) && h('p', { class: 'texto' }, ...conEnlaces(p.manda)),
     p.resumen && h('p', { class: 'texto' }, p.resumen),
-    sinLeer && h('p', { class: 'bases' }, 'No he leído las bases: ', fuera(p.sin_leer.t, p.sin_leer.u) || p.sin_leer.t, '.'),
+    faltanBases(p) && h('p', { class: 'bases' }, 'No he leído las bases: ', fuera(p.sin_leer.t, p.sin_leer.u) || p.sin_leer.t, '.'),
     p.leido && h('p', { class: 'bases' }, 'He leído las bases. Toca un dato y verás la frase de donde sale.'),
     datos.length > 0 && h('dl', null, datos),
     p.generales && h('p', { class: 'bases' }, 'Remiten a otras que no he leído: ', fuera(p.generales.t, p.generales.u) || p.generales.t, '.'),
@@ -463,7 +474,7 @@ function pintaDetalle(p) {
     hoja, h('div', { class: 'pies' }, fijar, comparte, principal && fuera(principal[0], principal[1], 'boton fuerte')), h('canvas', { id: 'gotas', 'aria-hidden': 'true' }));
   D.classList.remove('sale'); D.hidden = false; D.setAttribute('aria-label', p.titulo);
   if (!ANCHO.matches) D.setAttribute('role', 'dialog');
-  escribe(h1, p.titulo, 600, true);
+  escribe(h1, p.titulo, otro ? 600 : 0, true);
   if (i >= 0 && cola.length > 1) {
     let d0; // deslizar de lado pasa a la siguiente
     hoja.addEventListener('touchstart', (e) => { d0 = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
@@ -497,6 +508,132 @@ function gotas() {
   requestAnimationFrame(paso);
 }
 
+/* ---------- ¿por qué me llega? ----------
+   Una luz baja por el anuncio: a su paso las letras sueltas se vuelven las suyas, y se
+   para en las palabras que cuentan. La respuesta está escrita desde el principio; la luz
+   solo la enciende. Las letras se dibujan, y para quien lo oye van aparte. */
+let enPorque = false, preguntado = false;
+function porQue(p) {
+  brisa = 1;
+  if (ANCHO.matches) { history.replaceState(history.state, '', `#p/${p.id}/porque`); return pintaPorque(p); }
+  preguntado = true; location.hash = `p/${p.id}/porque`;
+}
+function vuelve() {
+  if (preguntado) { preguntado = false; return history.back(); }
+  history.replaceState(history.state, '', `#p/${visto.id}`); ruta();
+}
+const suave = (v) => { const x = Math.min(1, Math.max(0, v)); return x * x * (3 - 2 * x); };
+const mayus = (t) => t[0].toUpperCase() + t.slice(1);
+// «Hoy ha salido en el BOE.», «El lunes salió en el BOE.»
+function queDia({ f, t }) {
+  const n = -faltan(f), d = utc(f);
+  if (n < 1) return ['Hoy', t[0]];
+  return [n === 1 ? 'Ayer' : n < 7 ? `El ${SEMANA[d.getUTCDay()]}` : `El ${d.getUTCDate()} de ${MESES[d.getUTCMonth()]}${n > 300 ? ` de ${f.slice(0, 4)}` : ''}`, t[1]];
+}
+// Lo que no se ha leído también se dice, y la luz no pasa de ahí.
+const muro = (p) => (p.frase[1].includes('no he podido leer el anuncio') ? 'El anuncio: no lo he podido leer'
+  : faltanBases(p) ? 'Las bases: no las he leído' : p.porque.c.length ? '' : 'El anuncio: no guardé su texto');
+// Cada línea en su sitio y el recorrido de la luz, [segundo, altura]. `r`: rótulo; `x`: sin leer.
+function guion(citas, tapia, ancho, letra) {
+  const F = [], P = [[.4, 0]], M = []; let y = 0, t = .4, y0 = 0, choca = 0;
+  const pon = (texto, tipo, m, k) => {
+    const T = [...texto], L = tipo === 'r' ? 13 : letra, paso = L * .6, alto = tipo === 'r' ? 22 : Math.round(L * 1.6), caben = Math.max(9, Math.floor(ancho / paso));
+    for (let a = 0, b; a < T.length; a = T[b] === ' ' ? b + 1 : b) {
+      b = Math.min(T.length, a + caben);
+      const e = b < T.length ? T.lastIndexOf(' ', b) : b;
+      if (e > a) b = e;
+      const de = m ? Math.max(m[0], a) : 0, n = m ? Math.min(m[1], b) - de : 0;
+      F.push({ tipo, k, L, paso, alto, y, T: T.slice(a, b), azar: T.slice(a, b).map(Math.random), m: n > 0 && [de - a, n], para: n > 0 && m[1] <= b });
+      y += alto;
+    }
+  };
+  const rotulo = (s) => { if (F.length) y += 12; pon(s, 'r'); };
+  for (const c of citas) { if (c.s) rotulo(c.s); else y += 6; pon(c.t, '', c.m, c.k); }
+  if (tapia) { rotulo(tapia); pon('xxxxxxx xx xxxxxxxxx xxx xxxxxx xx xxxxxxxx x xxxxx', 'x'); }
+  const baja = (a) => { P.push([t += Math.max(.6, (a - y0) / 88), a]); y0 = a; };
+  for (const f of F) {
+    if (f.tipo === 'x') { baja(f.y - 3); choca = t; break; }
+    if (f.para) { baja(f.y + f.alto + 1); f.c = t; M[f.k] = M[f.k] ?? t; P.push([t += .75, y0]); }
+  }
+  if (!choca) baja(y + 8);
+  const donde = (q) => { const j = P.findIndex((x) => x[0] > q); if (j < 1) return j ? y0 : 0; const [a, b] = P[j - 1], [c, d] = P[j]; return b + (d - b) * suave((q - a) / (c - a)); };
+  // Al revés: en qué momento pasa por una altura.
+  const pasa = (Y) => { const j = P.findIndex((x) => x[1] >= Y); if (j < 1) return j ? 1e9 : .4; const [a, b] = P[j - 1], [c, d] = P[j]; return a + (c - a) * (.5 - Math.sin(Math.asin(1 - 2 * (Y - b) / (d - b)) / 3)); };
+  for (const f of F) { f.t = f.tipo === 'x' ? 1e9 : pasa(f.y + f.alto / 2); f.c = f.c || f.t; }
+  return { F, M, donde, choca, fin: t, alto: y + 12 };
+}
+function pintaPorque(p) {
+  const D = $('detalle'), q = p.porque, tapia = muro(p), [v, ...si] = p.frase[0].replace(/[,:]$/, '').split(', ');
+  visto = p; enPorque = true;
+  const cv = h('canvas', { 'aria-hidden': 'true' }), c = cv.getContext('2d'), leyendo = tramo(p).n || '';
+  const caja = h('div', { class: 'corre anuncio' }, cv, h('p', { class: 'sr' }, q.c.map((x) => `${x.s ? `${x.s}: ` : ''}«${x.t}» `).join('') + tapia));
+  const h1 = h('h1', { tabindex: '-1', class: v.length > 44 ? 'larga' : null }, v);
+  const plazo = h('p', { class: 'plazo' }, mayus([...si, p.frase[1]].join(', ')) + (p.color === 'si' && p.dias > 1 ? ` Quedan\u00a0${p.dias}\u00a0días.` : ''));
+  const frases = [q.p.split(/ (.*)/), q.h && queDia(q.h), leyendo.split(/ (.*)/)].filter((x) => x && x[0]).map(([a, b]) => h('p', null, h('b', null, a), ` ${b}`));
+  const ir = faltanBases(p) && enlace(p.sin_leer.u) ? ['Abrir las bases', p.sin_leer.u] : alli(p);
+  const aqui = `${location.origin}${location.pathname}#p/${p.id}/porque`;
+  const escena = h('div', { class: `escena ${p.color}` }, h('div', { class: 'quien' }, `${p.titulo} · ${sitio(p)}`), h1, plazo, caja, h('div', { class: 'frases' }, frases));
+  D.replaceChildren(h('div', { class: 'barra' }, h('button', { type: 'button', onclick: vuelve }, '< Volver')), escena,
+    h('div', { class: 'pies' }, fuera('No me cuadra', `https://t.me/share/url?url=${encodeURIComponent(aqui)}&text=${encodeURIComponent(`No me cuadra este aviso: ${p.titulo}.`)}`, 'boton'),
+      ir && fuera(ir[0] === 'Convocatoria' ? 'Abrir el anuncio' : ir[0], ir[1], 'boton fuerte')));
+  D.classList.remove('sale'); D.hidden = false; D.setAttribute('aria-label', `¿Por qué me llega? ${p.titulo}`);
+  if (!ANCHO.matches) D.setAttribute('role', 'dialog');
+
+  const TONO = { si: '#39ff14', duda: '#ffb000', otro: '#c3d0b7' }[p.color];
+  let G, W, X, s = QUIETO ? 1e4 : 0, salto = 0, t0 = performance.now(), antes = 0;
+  const pinta = () => {
+    const golpe = G.choca && s > G.choca, rgb = golpe ? '255,176,0' : '57,255,20', y = G.donde(s);
+    const luz = suave(s / .6) * (golpe ? .78 + .22 * Math.cos((s - G.choca) * 1.8) : 1 - suave((s - G.fin) / 1.1));
+    c.clearRect(0, 0, W, G.alto);
+    if (luz > .01) {
+      for (const [a, b, o] of [[y - 96, y, .2], [y + 16, y, .3]]) {
+        const g = c.createLinearGradient(0, a, 0, b); g.addColorStop(0, `rgba(${rgb},0)`); g.addColorStop(1, `rgba(${rgb},${o * luz})`);
+        c.fillStyle = g; c.fillRect(0, Math.min(a, b), W, Math.abs(b - a));
+      }
+      c.fillStyle = `rgba(${rgb},${luz})`; c.fillRect(0, y, W, 2);
+    }
+    for (const f of G.F) {
+      c.font = `${f.L}px 'JetBrains Mono', monospace`;
+      const tapa = f.m ? suave((s - f.c) / .85) : 0, color = f.k ? TONO : '#39ff14';
+      if (tapa) { c.fillStyle = color; c.fillRect(X + f.m[0] * f.paso - 4, f.y + 1, (f.m[1] * f.paso + 8) * tapa, f.alto - 2); }
+      f.T.forEach((l, i) => {
+        if (l === ' ') return;
+        const falta = f.t + (f.azar[i] - .5) * .5 - s, j = f.m ? i - f.m[0] : -1, suya = j >= 0 && j < f.m[1];
+        c.fillStyle = falta > 0 ? (f.tipo === 'x' && golpe ? 'rgba(255,176,0,.5)' : `rgba(57,255,20,${.26 + .5 * Math.max(0, 1 - falta / .7)})`)
+          : suya && tapa * (f.m[1] + 1) > j + .5 ? '#041004' : falta > -.35 ? '#fff' : f.tipo ? '#a9b79c' : suya ? color : '#c6e8bb';
+        c.fillText(falta > 0 ? KANA[Math.floor(f.azar[i] * 40 + s * 2.4) % KANA.length] : l, X + (i + .5) * f.paso, f.y + f.alto / 2 + 1);
+      });
+    }
+    const M0 = G.M[0] ?? G.fin, on = [M0, M0 + .8, G.M[2] ?? G.fin];
+    if (frases.length < 3) on.splice(1, 1);
+    frases.forEach((e, i) => e.classList.toggle('on', s > on[i] + .15));
+    plazo.classList.toggle('on', s > (G.M[1] ?? G.fin) + .15);
+    if (s < G.fin && G.alto > caja.clientHeight) caja.scrollTop = y - caja.clientHeight * .6; // la hoja sigue a la luz
+  };
+  const orilla = () => { // por donde sigue, se difumina
+    caja.style.setProperty('--arriba', caja.scrollTop > 2 ? '22px' : '0px');
+    caja.style.setProperty('--abajo', caja.scrollTop + caja.clientHeight < G.alto - 2 ? '22px' : '0px');
+  };
+  // Letra grande si cabe entera; si no, más pequeña, y si tampoco, se desplaza.
+  const mide = () => {
+    W = caja.clientWidth; X = ANCHO.matches ? 32 : 20; if (!W) return;
+    for (const letra of [19, 17, 15]) { G = guion(q.c, tapia, W - X - 14, letra); if (G.alto <= caja.clientHeight) break; }
+    const z = Math.min(2, devicePixelRatio || 1);
+    cv.width = W * z; cv.height = G.alto * z; cv.style.height = `${G.alto}px`;
+    c.setTransform(z, 0, 0, z, 0, 0); c.textAlign = 'center'; c.textBaseline = 'middle'; pinta(); orilla();
+  };
+  new ResizeObserver(mide).observe(caja); mide(); caja.addEventListener('scroll', orilla, { passive: true });
+  if (QUIETO) return document.fonts.ready.then(() => G && pinta());
+  for (const e of ['pointerdown', 'wheel']) escena.addEventListener(e, () => { salto += Math.max(0, G.fin + 1.5 - s); }, { once: true, passive: true });
+  const paso = (t) => {
+    if (!cv.isConnected) return;
+    const acabado = s > G.fin + 1.5;
+    if (t - antes > (acabado ? 120 : 30)) { antes = t; s = (t - t0) / 1e3 + salto; pinta(); }
+    if (!acabado || G.choca) requestAnimationFrame(paso);
+  };
+  requestAnimationFrame(paso);
+}
+
 /* ---------- direcciones: cada pantalla y cada proceso tienen la suya ---------- */
 function ensena(v) {
   const cambia = v !== vista || arranque; vista = v;
@@ -508,24 +645,48 @@ function ensena(v) {
   if (v === 'lista') { pintaTipos(); pintaLista(); }
   if (v === 'pregunta') { pregunta(''); esfera(); }
 }
+// El mensaje de Telegram sale un par de minutos antes de que esto se publique.
+// La primera vez se pide todo, que cada fichero lleva su caché; luego, solo si es otro.
+let esperando = 0;
+function espera(id, veces, hecho) {
+  aviso('La estoy buscando. Si acaba de salir, tarda uno o dos minutos.');
+  esperando = setTimeout(async () => {
+    const pide = (...F) => Promise.all(F.map((f) => trae(f, `?${Date.now()}`)));
+    let C, L = [], M = [];
+    try {
+      [C] = await pide('panel');
+      if (C.hecho !== hecho) [L, M] = (await pide('procesos', 'cerrados')).map((l) => l.map(prepara));
+    } catch (e) { C = { hecho }; }
+    if (!esperando) return;
+    if ([...L, ...M].some((p) => p.ids.includes(id))) {
+      CFG = C; VIVOS = L; CERRADOS = M; sel = L.find((p) => sel && p.id === sel.id) || null;
+      pintaFiltros(); pintaRadar(); pintaFicha(); escribe($('titular'), titular(), 0);
+      return ruta();
+    }
+    if (veces) return espera(id, veces - 1, C.hecho);
+    esperando = 0; aviso('Esa convocatoria ya no está en el panel.'); history.replaceState(null, '', location.pathname);
+  }, 1e4);
+}
 async function ruta() {
-  const m = location.hash.slice(1), D = $('detalle');
+  const m = location.hash.slice(1), D = $('detalle'), porque = m.endsWith('/porque');
+  if (esperando) { clearTimeout(esperando); esperando = 0; aviso(); avisaDeLecturas(); }
+  if (!porque) preguntado = false;
   if (m.startsWith('p/')) {
-    const id = m.slice(2).slice(0, 10);
+    const id = m.slice(2, 12);
     if (!busca(id)) await cargaCerrados();
     const p = busca(id);
     if (arranque) ensena('radar');
     if (p) {
       if (!cola || !cola.includes(p)) cola = p.estado === 'cerrada' ? [p] : GRUPO(grupo(p));
       if (p.estado !== 'cerrada' && vista === 'radar' && sel !== p) { filtro = grupo(p); sel = p; pintaRadar(); pintaFicha(); pintaFiltros(); escribe($('titular'), titular(), 0); }
-      if (p !== visto || D.hidden) pintaDetalle(p);
-      if (!ANCHO.matches) { document.body.classList.add('conDetalle'); $('fondo').inert = true; $('hoja').querySelector('h1').focus({ preventScroll: true }); }
+      const pinta = porque && p.porque ? pintaPorque : pintaDetalle;
+      if (p !== visto || D.hidden || enPorque !== (pinta === pintaPorque)) pinta(p);
+      if (!ANCHO.matches) { document.body.classList.add('conDetalle'); $('fondo').inert = true; D.querySelector('h1').focus({ preventScroll: true }); }
       return;
     }
-    aviso('Esa convocatoria ya no está en el panel.');
-    history.replaceState(null, '', location.pathname);
+    espera(id, 17);
   }
-  document.body.classList.remove('conDetalle'); $('fondo').inert = false;
+  enPorque = false; document.body.classList.remove('conDetalle'); $('fondo').inert = false;
   if (!ANCHO.matches && !D.hidden) {
     D.classList.add('sale'); empujado = false;
     setTimeout(() => { if (D.classList.contains('sale')) { D.hidden = true; visto = null; } }, QUIETO ? 0 : 400);
@@ -551,7 +712,7 @@ function avisaDeLecturas() {
   const F = (CFG.fallan || []).filter((f) => f.dias >= 3);
   const ve = () => { location.hash = 'pregunta'; setTimeout(() => pregunta('leido'), 60); };
   if (sinLeer()) aviso(`Sin datos nuevos desde el ${larga(CFG.leido)}. Puede faltar algo.`, ve);
-  else if (F.length) aviso(F.length === 1 ? `${F[0].nombre} no se lee desde el ${larga(F[0].desde)}. Puede faltar algo.` : `${F.length} fuentes llevan días sin leerse. Puede faltar algo.`, ve);
+  else if (F.length) aviso(F.length === 1 ? `${falta(F[0])} Puede faltar algo.` : `${F.length} fuentes llevan días sin leerse. Puede faltar algo.`, ve);
 }
 
 /* ---------- arranque ---------- */
@@ -577,7 +738,7 @@ async function empieza() {
   sel = nuevos.find((p) => p.estado === 'abierta') || nuevos[0] || plazo[0] || GRUPO('nolose')[0] || movido || GRUPO('abierta')[0] || GRUPO('venir')[0] || null;
   filtro = sel ? grupo(sel) : 'abierta';
   $('busca').placeholder = VIVOS[0] ? `Ej.: ${(plazo[0] || VIVOS[0]).corto}` : '';
-  const primera = !sessionStorage.getItem(LLAVE);
+  const primera = !yaEntro();
   firma(); lluvia(); dedoEnRadar(); avisaDeLecturas(); pintaFiltros(); pintaFicha();
   $('app').classList.add('listo');
   const T = titular(), n = nuevos.length;
@@ -589,7 +750,7 @@ async function empieza() {
   addEventListener('resize', () => vista === 'radar' && pintaRadar());
   ANCHO.addEventListener('change', () => { visto = null; if (ANCHO.matches) { document.body.classList.remove('conDetalle'); $('fondo').inert = false; if (sel) { cola = GRUPO(filtro); pintaDetalle(sel); } } else { $('detalle').hidden = true; ruta(); } });
   addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && document.body.classList.contains('conDetalle')) cierra();
+    if (e.key === 'Escape') { if (enPorque) vuelve(); else if (document.body.classList.contains('conDetalle')) cierra(); }
     if (vista === 'radar' && !/INPUT/.test(e.target.tagName) && !document.body.classList.contains('conDetalle')) { if (e.key === 'ArrowRight') salta(1); if (e.key === 'ArrowLeft') salta(-1); }
   });
   let t; $('busca').addEventListener('input', () => { clearTimeout(t); t = setTimeout(pintaLista, 90); });
