@@ -5,16 +5,16 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-23T15:42:29.684630+00:00",
+    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
     "total_hits": 0
   },
   {
     "name": "bocm",
     "url": "https://www.bocm.es/ultimo-bocm",
-    "status": "ok",
-    "code": 200,
-    "detail": "",
-    "last_probe_at": "2026-12-23T15:42:29.684630+00:00",
+    "status": "error",
+    "code": null,
+    "detail": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
     "total_hits": 18,
     "leida_hoy": true
   },
@@ -24,7 +24,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-23T15:42:29.684630+00:00",
+    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
     "total_hits": 16,
     "leida_hoy": true
   },
@@ -34,7 +34,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-23T15:42:29.684630+00:00",
+    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
     "total_hits": 1
   },
   {
@@ -43,7 +43,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-23T15:42:29.684630+00:00",
+    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
     "total_hits": 1,
     "leida_hoy": true
   },
@@ -53,7 +53,7 @@
     "status": "unknown",
     "code": null,
     "detail": "sin probe en este run",
-    "last_probe_at": "2026-12-23T15:42:29.684630+00:00",
+    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
     "total_hits": 2
   },
   {
@@ -62,7 +62,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-23T15:42:29.684630+00:00",
+    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
     "total_hits": 31,
     "leida_hoy": true
   },
@@ -72,7 +72,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-23T15:42:29.684630+00:00",
+    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
     "total_hits": 4,
     "leida_hoy": true
   },
@@ -82,7 +82,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-23T15:42:29.684630+00:00",
+    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
     "total_hits": 55,
     "leida_hoy": true
   },
@@ -92,7 +92,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-23T15:42:29.684630+00:00",
+    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
     "total_hits": 2,
     "leida_hoy": true
   },
@@ -102,7 +102,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-23T15:42:29.684630+00:00",
+    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
     "total_hits": 56
   },
   {
@@ -111,7 +111,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-23T15:42:29.684630+00:00",
+    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
     "total_hits": 0
   },
   {
@@ -120,22 +120,23 @@
     "status": "error",
     "code": 500,
     "detail": "Internal Server Error",
-    "last_probe_at": "2026-12-23T15:42:29.684630+00:00",
+    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
     "total_hits": 0,
-    "leida_hoy": true,
-    "dias_fallando": 1,
+    "dias_fallando": 2,
     "fallando_desde": "2026-12-23",
     "ultimo_error": "ISCIII proceso-selectivo: 500 Server Error: Internal Server Error for url: https://www.isciii.es/bolsa-empleo/proceso-selectivo"
   },
   {
     "name": "las_rozas",
     "url": "https://www.lasrozas.es/el-ayuntamiento/Convocatorias-en-plazo",
-    "status": "ok",
+    "status": "error",
     "code": 200,
-    "detail": "",
-    "last_probe_at": "2026-12-23T15:42:29.684630+00:00",
+    "detail": "HTTP OK pero el selector no devolvió elementos (posible parser roto)",
+    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
     "total_hits": 1,
-    "leida_hoy": true
+    "dias_fallando": 1,
+    "fallando_desde": "2026-12-24",
+    "ultimo_error": "la página llegó sin ninguna convocatoria"
   },
   {
     "name": "rtve",
@@ -143,7 +144,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-23T15:42:29.684630+00:00",
+    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
     "total_hits": 2,
     "leida_hoy": true
   },
@@ -153,7 +154,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-23T15:42:29.684630+00:00",
+    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
     "total_hits": 2,
     "leida_hoy": true
   },
@@ -163,7 +164,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-23T15:42:29.684630+00:00",
+    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
     "total_hits": 3
   }
 ]
