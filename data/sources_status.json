@@ -5,28 +5,45 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
+    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
     "total_hits": 0
   },
   {
     "name": "bocm",
     "url": "https://www.bocm.es/ultimo-bocm",
-    "status": "error",
-    "code": null,
-    "detail": "('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
-    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
+    "status": "ok",
+    "code": 200,
+    "detail": "",
+    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
     "total_hits": 18,
-    "leida_hoy": true
+    "leida_hoy": true,
+    "dias_fallando": 1,
+    "fallando_desde": "2026-12-22",
+    "ultimo_error": "sin leer 2026-12-22, 2026-12-23, 2026-12-24: 2 de 12 PDFs sin leer",
+    "faltan": [
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24"
+    ]
   },
   {
     "name": "boe",
     "url": "https://boe.es/datosabiertos/",
-    "status": "ok",
-    "code": 200,
-    "detail": "",
-    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
+    "status": "error",
+    "code": null,
+    "detail": "HTTPSConnectionPool(host='boe.es', port=443): Max retries exceeded with url: /datosabiertos/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='boe.es', port=443) at 0x7fa459b53950>, 'Connection to boe.es timed out. (connect timeout=10)'))",
+    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
     "total_hits": 16,
-    "leida_hoy": true
+    "leida_hoy": true,
+    "dias_fallando": 1,
+    "fallando_desde": "2026-12-21",
+    "ultimo_error": "sin leer 2026-12-21, 2026-12-22, 2026-12-23, 2026-12-24: HTTPSConnectionPool(host='boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261221 (Caused by ConnectTimeoutError(<HTTPSConnection(host='boe.es', port=443) at 0x7f4270e288d0>, 'Connection to boe.es timed out. (connect timeout=20)'))",
+    "faltan": [
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24"
+    ]
   },
   {
     "name": "canal_isabel_ii",
@@ -34,7 +51,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
+    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
     "total_hits": 1
   },
   {
@@ -43,7 +60,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
+    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
     "total_hits": 1,
     "leida_hoy": true
   },
@@ -53,7 +70,7 @@
     "status": "unknown",
     "code": null,
     "detail": "sin probe en este run",
-    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
+    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
     "total_hits": 2
   },
   {
@@ -62,7 +79,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
+    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
     "total_hits": 31,
     "leida_hoy": true
   },
@@ -72,7 +89,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
+    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
     "total_hits": 4,
     "leida_hoy": true
   },
@@ -82,19 +99,22 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
+    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
     "total_hits": 55,
     "leida_hoy": true
   },
   {
     "name": "datos_madrid",
     "url": "https://datos.madrid.es/api/3/action/status_show",
-    "status": "ok",
-    "code": 200,
-    "detail": "",
-    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
+    "status": "error",
+    "code": 403,
+    "detail": "Forbidden",
+    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
     "total_hits": 2,
-    "leida_hoy": true
+    "leida_hoy": true,
+    "dias_fallando": 1,
+    "fallando_desde": "2026-12-24",
+    "ultimo_error": "OEP metadata: 403 Client Error: Forbidden for url: https://datos.madrid.es/api/3/action/package_show?id=300701-0-empleo-oep"
   },
   {
     "name": "epreselec",
@@ -102,7 +122,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
+    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
     "total_hits": 56
   },
   {
@@ -111,7 +131,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
+    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
     "total_hits": 0
   },
   {
@@ -120,7 +140,7 @@
     "status": "error",
     "code": 500,
     "detail": "Internal Server Error",
-    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
+    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
     "total_hits": 0,
     "dias_fallando": 2,
     "fallando_desde": "2026-12-23",
@@ -132,7 +152,7 @@
     "status": "error",
     "code": 200,
     "detail": "HTTP OK pero el selector no devolvió elementos (posible parser roto)",
-    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
+    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
     "total_hits": 1,
     "dias_fallando": 1,
     "fallando_desde": "2026-12-24",
@@ -144,7 +164,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
+    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
     "total_hits": 2,
     "leida_hoy": true
   },
@@ -154,7 +174,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
+    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
     "total_hits": 2,
     "leida_hoy": true
   },
@@ -164,7 +184,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-24T08:11:03.046587+00:00",
+    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
     "total_hits": 3
   }
 ]
