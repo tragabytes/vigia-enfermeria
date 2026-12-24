@@ -2,6 +2,11 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**24/12/2026, tarde: núcleo v0.26.0** (spec 006, fase 3; D141-D144 del núcleo): en cada ficha del panel, «¿Por qué me llega?» enseña las frases del anuncio que cuentan y dice por qué llega, cuándo salió y qué hacer ahora.
+- **Aquí solo cambia la versión**: los motivos de este bot están en el perfil por defecto del núcleo.
+- **El BOCM que no conteste**, que desde GitHub son muchos días, se nombra en «¿Se ha leído todo?» y se vuelve a pedir hasta diez días.
+- **Por comprobar**: `anuncios: N leídos de M que faltaban` en el log del daily, y que se lee el BOCM del 24/12, que por la mañana no contestó.
+
 **24/12/2026: núcleo v0.25.0** (spec 006, fase 2; D131-D140 del núcleo): Vigía lee las bases de los anuncios del BOE y del BOCM, y el aviso dice qué piden: «si tienes…», «solo si ya eres…», la tasa y dónde se pide. De los 8 de este año lee 6; de Getafe y Ceuta dice dónde están.
 - **San Fernando de Henares**: «si tienes permiso de conducir clase B», y 31,10 € de tasa. Sus recordatorios también lo dicen.
 - Salta desde la v0.24.0: la v0.24.2 solo cambiaba las subvenciones, y aquí no hay.
