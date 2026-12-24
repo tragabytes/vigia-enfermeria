@@ -2,6 +2,12 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**24/12/2026: núcleo v0.25.0** (spec 006, fase 2; D131-D140 del núcleo): Vigía lee las bases de los anuncios del BOE y del BOCM, y el aviso dice qué piden: «si tienes…», «solo si ya eres…», la tasa y dónde se pide. De los 8 de este año lee 6; de Getafe y Ceuta dice dónde están.
+- **San Fernando de Henares**: «si tienes permiso de conducir clase B», y 31,10 € de tasa. Sus recordatorios también lo dicen.
+- Salta desde la v0.24.0: la v0.24.2 solo cambiaba las subvenciones, y aquí no hay.
+- **Por comprobar**: `bases: N leídas de M` en el log del daily.
+- **Comprobado** el 24/12: no llegó «Cierra mañana» de la oposición de la Comunidad, y San Fernando sale hasta el 11/1/2027.
+
 **23/12/2026, tarde: núcleo v0.24.0** (spec 006, fase 1; D123-D129 del núcleo): cada aviso, recordatorio y ficha del panel empieza diciendo si puede apuntarse: 🟢 puedes, 🟡 no lo sé seguro, ⚪️ ya no. Lo que ya estaba cerrado al verlo va en una línea al final.
 - **Por comprobar** el 24/12: que **no** llega «Cierra mañana» de la oposición de la Comunidad (acaba el 28/12 y es solo para aprobados) y que San Fernando de Henares sale hasta el 11/1/2027.
 
