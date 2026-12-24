@@ -2,6 +2,9 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**24/12/2026, última hora: núcleo v0.27.1** (D150-D152 del núcleo): si el BOCM escribe recortada una dirección larga, la IA lee la entera. Es el arreglo de los enlaces cortados de docencia, y aquí solo cambia la versión.
+- **Ninguno estaba mal**: mirados uno a uno, el 24/12, los 12 anuncios del BOCM con enlace que siguen abiertos.
+
 **24/12/2026, noche: núcleo v0.27.0** (spec 006, fase 4; D145-D149 del núcleo): cada aviso de Telegram lleva una cita plegada, «¿Por qué me llega?», con el motivo a la vista. Al tocarla sale el resto y, si hay una frase guardada, «Enséñamelo en el anuncio», que la abre en el panel. Los recordatorios de cierre también la llevan.
 - **No llegan más mensajes**: rehechos los de verdad desde el 1 de septiembre, 24 y 24.
 - **El panel también cambia**: «Hoy…» cuenta todo lo que se avisó. Seis respuestas; la del Canal de Isabel II del 22/12 hablaba de abril y su aviso, del listado de notas.
