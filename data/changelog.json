@@ -22,13 +22,5 @@
     "scope": "",
     "title": "el daily no corre dos veces a la vez; lo lanzará un servicio externo",
     "body": "GitHub arrancaba el horario con 7-13 h de retraso (oct-dic 2026). Un"
-  },
-  {
-    "date": "2026-10-16",
-    "commit": "379c889",
-    "kind": "ci",
-    "scope": "",
-    "title": "relanzar comprobaciones",
-    "body": ""
   }
 ]

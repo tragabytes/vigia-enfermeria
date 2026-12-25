@@ -2,11 +2,14 @@
   {
     "name": "aena",
     "url": "https://empleo.aena.es/empleo/PFSrv?accion=inicio",
-    "status": "ok",
-    "code": 200,
-    "detail": "",
-    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
-    "total_hits": 0
+    "status": "error",
+    "code": 404,
+    "detail": "Not Found",
+    "last_probe_at": "2026-12-25T08:10:59.807563+00:00",
+    "total_hits": 0,
+    "dias_fallando": 1,
+    "fallando_desde": "2026-12-25",
+    "ultimo_error": "404 Client Error: Not Found for url: https://portales.aena.es/mantenimiento.htmlempleo/PFSrv?accion=inicio"
   },
   {
     "name": "bocm",
@@ -14,36 +17,25 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
+    "last_probe_at": "2026-12-25T08:10:59.807563+00:00",
     "total_hits": 18,
     "leida_hoy": true,
-    "dias_fallando": 1,
-    "fallando_desde": "2026-12-22",
-    "ultimo_error": "sin leer 2026-12-22, 2026-12-23, 2026-12-24: 2 de 12 PDFs sin leer",
+    "dias_fallando": 2,
+    "fallando_desde": "2026-12-23",
+    "ultimo_error": "sin leer 2026-12-23: 1 de 12 PDFs sin leer",
     "faltan": [
-      "2026-12-22",
-      "2026-12-23",
-      "2026-12-24"
+      "2026-12-23"
     ]
   },
   {
     "name": "boe",
     "url": "https://boe.es/datosabiertos/",
-    "status": "error",
-    "code": null,
-    "detail": "HTTPSConnectionPool(host='boe.es', port=443): Max retries exceeded with url: /datosabiertos/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='boe.es', port=443) at 0x7fa459b53950>, 'Connection to boe.es timed out. (connect timeout=10)'))",
-    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
+    "status": "ok",
+    "code": 200,
+    "detail": "",
+    "last_probe_at": "2026-12-25T08:10:59.807563+00:00",
     "total_hits": 16,
-    "leida_hoy": true,
-    "dias_fallando": 1,
-    "fallando_desde": "2026-12-21",
-    "ultimo_error": "sin leer 2026-12-21, 2026-12-22, 2026-12-23, 2026-12-24: HTTPSConnectionPool(host='boe.es', port=443): Max retries exceeded with url: /datosabiertos/api/boe/sumario/20261221 (Caused by ConnectTimeoutError(<HTTPSConnection(host='boe.es', port=443) at 0x7f4270e288d0>, 'Connection to boe.es timed out. (connect timeout=20)'))",
-    "faltan": [
-      "2026-12-21",
-      "2026-12-22",
-      "2026-12-23",
-      "2026-12-24"
-    ]
+    "leida_hoy": true
   },
   {
     "name": "canal_isabel_ii",
@@ -51,7 +43,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
+    "last_probe_at": "2026-12-25T08:10:59.807563+00:00",
     "total_hits": 1
   },
   {
@@ -60,7 +52,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
+    "last_probe_at": "2026-12-25T08:10:59.807563+00:00",
     "total_hits": 1,
     "leida_hoy": true
   },
@@ -70,7 +62,7 @@
     "status": "unknown",
     "code": null,
     "detail": "sin probe en este run",
-    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
+    "last_probe_at": "2026-12-25T08:10:59.807563+00:00",
     "total_hits": 2
   },
   {
@@ -79,7 +71,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
+    "last_probe_at": "2026-12-25T08:10:59.807563+00:00",
     "total_hits": 31,
     "leida_hoy": true
   },
@@ -89,9 +81,8 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
-    "total_hits": 4,
-    "leida_hoy": true
+    "last_probe_at": "2026-12-25T08:10:59.807563+00:00",
+    "total_hits": 4
   },
   {
     "name": "comunidad_madrid",
@@ -99,22 +90,19 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
+    "last_probe_at": "2026-12-25T08:10:59.807563+00:00",
     "total_hits": 55,
     "leida_hoy": true
   },
   {
     "name": "datos_madrid",
     "url": "https://datos.madrid.es/api/3/action/status_show",
-    "status": "error",
-    "code": 403,
-    "detail": "Forbidden",
-    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
+    "status": "ok",
+    "code": 200,
+    "detail": "",
+    "last_probe_at": "2026-12-25T08:10:59.807563+00:00",
     "total_hits": 2,
-    "leida_hoy": true,
-    "dias_fallando": 1,
-    "fallando_desde": "2026-12-24",
-    "ultimo_error": "OEP metadata: 403 Client Error: Forbidden for url: https://datos.madrid.es/api/3/action/package_show?id=300701-0-empleo-oep"
+    "leida_hoy": true
   },
   {
     "name": "epreselec",
@@ -122,7 +110,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
+    "last_probe_at": "2026-12-25T08:10:59.807563+00:00",
     "total_hits": 56
   },
   {
@@ -131,7 +119,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
+    "last_probe_at": "2026-12-25T08:10:59.807563+00:00",
     "total_hits": 0
   },
   {
@@ -140,23 +128,21 @@
     "status": "error",
     "code": 500,
     "detail": "Internal Server Error",
-    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
+    "last_probe_at": "2026-12-25T08:10:59.807563+00:00",
     "total_hits": 0,
-    "dias_fallando": 2,
+    "dias_fallando": 3,
     "fallando_desde": "2026-12-23",
     "ultimo_error": "ISCIII proceso-selectivo: 500 Server Error: Internal Server Error for url: https://www.isciii.es/bolsa-empleo/proceso-selectivo"
   },
   {
     "name": "las_rozas",
     "url": "https://www.lasrozas.es/el-ayuntamiento/Convocatorias-en-plazo",
-    "status": "error",
+    "status": "ok",
     "code": 200,
-    "detail": "HTTP OK pero el selector no devolvió elementos (posible parser roto)",
-    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
+    "detail": "",
+    "last_probe_at": "2026-12-25T08:10:59.807563+00:00",
     "total_hits": 1,
-    "dias_fallando": 1,
-    "fallando_desde": "2026-12-24",
-    "ultimo_error": "la página llegó sin ninguna convocatoria"
+    "leida_hoy": true
   },
   {
     "name": "rtve",
@@ -164,7 +150,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
+    "last_probe_at": "2026-12-25T08:10:59.807563+00:00",
     "total_hits": 2,
     "leida_hoy": true
   },
@@ -174,7 +160,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
+    "last_probe_at": "2026-12-25T08:10:59.807563+00:00",
     "total_hits": 2,
     "leida_hoy": true
   },
@@ -184,7 +170,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-24T15:45:23.193382+00:00",
+    "last_probe_at": "2026-12-25T08:10:59.807563+00:00",
     "total_hits": 3
   }
 ]

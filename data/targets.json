@@ -510,7 +510,7 @@
     "hits": 2,
     "active": true,
     "nearest_deadline": "2027-01-21",
-    "days_until": 28,
+    "days_until": 27,
     "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
