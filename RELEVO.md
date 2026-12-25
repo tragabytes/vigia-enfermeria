@@ -4,6 +4,7 @@ Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado com�
 
 **24/12/2026, última hora: núcleo v0.27.1** (D150-D152 del núcleo): si el BOCM escribe recortada una dirección larga, la IA lee la entera. Es el arreglo de los enlaces cortados de docencia, y aquí solo cambia la versión.
 - **Ninguno estaba mal**: mirados uno a uno, el 24/12, los 12 anuncios del BOCM con enlace que siguen abiertos.
+- **Daily del 25/12, leído**: sin novedades y sin mensaje. No se leyeron AENA, en mantenimiento, ni el ISCIII, que da un error suyo desde el 23 por la tarde: a los tres días se abrió sola la incidencia [#76](https://github.com/tragabytes/vigia-enfermeria/issues/76), que se cierra sola cuando se vuelva a leer.
 
 **24/12/2026, noche: núcleo v0.27.0** (spec 006, fase 4; D145-D149 del núcleo): cada aviso de Telegram lleva una cita plegada, «¿Por qué me llega?», con el motivo a la vista. Al tocarla sale el resto y, si hay una frase guardada, «Enséñamelo en el anuncio», que la abre en el panel. Los recordatorios de cierre también la llevan.
 - **No llegan más mensajes**: rehechos los de verdad desde el 1 de septiembre, 24 y 24.
@@ -13,19 +14,19 @@ Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado com�
 **24/12/2026, tarde: núcleo v0.26.0** (spec 006, fase 3; D141-D144 del núcleo): en cada ficha del panel, «¿Por qué me llega?» enseña las frases del anuncio que cuentan y dice por qué llega, cuándo salió y qué hacer ahora.
 - **Aquí solo cambia la versión**: los motivos de este bot están en el perfil por defecto del núcleo.
 - **El BOCM que no conteste**, que desde GitHub son muchos días, se nombra en «¿Se ha leído todo?» y se vuelve a pedir hasta diez días.
-- **Por comprobar**: `anuncios: N leídos de M que faltaban` en el log del daily, y que se lee el BOCM del 24/12, que por la mañana no contestó.
+- **Comprobado**: `anuncios: 20 leídos de 20 que faltaban`, el 24/12; y el BOCM de ese día se leyó el 25.
 
 **24/12/2026: núcleo v0.25.0** (spec 006, fase 2; D131-D140 del núcleo): Vigía lee las bases de los anuncios del BOE y del BOCM, y el aviso dice qué piden: «si tienes…», «solo si ya eres…», la tasa y dónde se pide. De los 8 de este año lee 6; de Getafe y Ceuta dice dónde están.
 - **San Fernando de Henares**: «si tienes permiso de conducir clase B», y 31,10 € de tasa. Sus recordatorios también lo dicen.
 - Salta desde la v0.24.0: la v0.24.2 solo cambiaba las subvenciones, y aquí no hay.
-- **Por comprobar**: `bases: N leídas de M` en el log del daily.
+- **Comprobado** el 24/12: `bases: 1 leídas de 2` y, en la pasada siguiente, la otra.
 - **Comprobado** el 24/12: no llegó «Cierra mañana» de la oposición de la Comunidad, y San Fernando sale hasta el 11/1/2027.
 
 **23/12/2026, tarde: núcleo v0.24.0** (spec 006, fase 1; D123-D129 del núcleo): cada aviso, recordatorio y ficha del panel empieza diciendo si puede apuntarse: 🟢 puedes, 🟡 no lo sé seguro, ⚪️ ya no. Lo que ya estaba cerrado al verlo va en una línea al final.
-- **Por comprobar** el 24/12: que **no** llega «Cierra mañana» de la oposición de la Comunidad (acaba el 28/12 y es solo para aprobados) y que San Fernando de Henares sale hasta el 11/1/2027.
+- **Comprobado** el 24/12: **no** llegó «Cierra mañana» de la oposición de la Comunidad (acaba el 28/12 y es solo para aprobados) y San Fernando de Henares sale hasta el 11/1/2027.
 
 **23/12/2026: núcleo v0.23.0** (D121 del núcleo): lo que cuenta la fuente se guarda hasta que la IA lo resume. Daily del 23/12 leído: llegaron la EGOA y Las Rozas, y la issue #58 está cerrada.
-- **Por comprobar** el 24/12: que se lee el BOCM (el 23/12 no conectó) y que se resume la plaza de San Fernando de Henares.
+- **Comprobado** el 25/12: leídos los BOCM del 21 al 24, menos un PDF del 23 (una plaza de auxiliar administrativo en Griñón), y resumida la plaza de San Fernando de Henares.
 
 **22/12/2026, noche: panel nuevo para el móvil y núcleo v0.22.3** (spec 005 y D109-D120 del núcleo). La portada enseña convocatorias, no avisos sueltos: qué se puede pedir, cuánto queda y qué ha cambiado desde la última visita.
 - **Es el mismo código en los dos bots** y vive en el núcleo (`vigia/panel/`): un arreglo se hace allí, una vez. Lo propio de este bot (nombre, tipos y la pregunta de «¿Cuál me encaja?») está en `panel` de su perfil.
