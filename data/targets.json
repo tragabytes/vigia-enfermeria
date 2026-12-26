@@ -494,7 +494,7 @@
   {
     "id": "T-38",
     "name": "ISCIII",
-    "desc": "Instituto de Salud Carlos III — Servicio de Prevención (parser hash-watcher de proceso-selectivo + cobertura BOE/BOCM)",
+    "desc": "Instituto de Salud Carlos III — Servicio de Prevención — cobertura indirecta BOE/BOCM (su web rechaza a GitHub)",
     "hits": 0,
     "active": false,
     "nearest_deadline": null,
@@ -510,7 +510,7 @@
     "hits": 2,
     "active": true,
     "nearest_deadline": "2027-01-21",
-    "days_until": 27,
+    "days_until": 26,
     "urgent": false,
     "latest_phase": "convocatoria",
     "item_ids": [
