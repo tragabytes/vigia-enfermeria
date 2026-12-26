@@ -142,11 +142,10 @@ python -m pytest tests/ -v
 | CODEM | RSS feed (Empleo + Actualidad) | Colegio de Enfermería de Madrid |
 | datos.madrid.es | API CKAN | OEPs y procesos selectivos del Ayto. (no geo-bloqueado) |
 | CIEMAT | Listado HTML + extracción de PDFs anexos del propio dominio | Centro de Investigaciones Energéticas, Medioambientales y Tecnológicas (cobertura directa; el HTML BOE de OPIs conjuntas no detalla las plazas) |
-| ISCIII | Hash-watcher de `bolsa-empleo/proceso-selectivo` (snapshot incorporado al título para reusar la deduplicación natural) | Instituto de Salud Carlos III — Servicio de Prevención. El portal no tiene listado dinámico; se monitoriza la única página estable, complementada con keywords ISCIII en BOE/BOCM. |
 | Universidades públicas Madrid | Listados HTML server-side de portales PTGAS | UCM (`convocatorias-vigentes-pas`), UAH (3 listados PAS funcionario/laboral/bolsa), UAM (2 listados funcionario/laboral). UC3M, URJC, UPM pendientes — ver BACKLOG. |
 | Empresas públicas SAP SuccessFactors | Endpoint común `/search/` con HTML server-side y `<tr.data-row>` / `<div.job>` | RENFE (`empleo.renfe.com`), Correos (`empleo.correos.com`), Navantia (`empleo.navantia.es`). |
 
-BOAM, Ayuntamiento de Madrid, Metro de Madrid y administracion.gob.es no se leen directamente (webs bloqueadas o hechas con JavaScript): lo suyo se busca en BOE, BOCM y datos.madrid.es.
+BOAM, Ayuntamiento de Madrid, Metro de Madrid y administracion.gob.es no se leen directamente (webs bloqueadas o hechas con JavaScript): lo suyo se busca en BOE, BOCM y datos.madrid.es. El ISCIII tampoco, desde el 26/12/2026: su web rechaza a GitHub, y lo suyo llega por el BOE y el BOCM.
 
 ## Patrones detectados
 
