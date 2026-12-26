@@ -2,8 +2,10 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**26/12/2026: núcleo v0.27.4** (D158 del núcleo): el ISCIII ya no se lee. Su web rechaza a GitHub desde el 23/12 por la tarde, y Laureano lo desactivó. En ocho meses no dio ningún aviso; lo que publique en el BOE sigue llegando.
+- **Lo que se pierde**: si abre una bolsa y solo la anuncia en su web, el bot no se entera.
+
 **26/12/2026: núcleo v0.27.3** (D154-D157 del núcleo): el correo de una avería dice en el asunto qué fuente es, y no «Fuentes averiadas (1)». Ni el panel ni los avisos cambian.
-- **Lunes 28/12, qué mirar**: si el ISCIII se ha leído, la [#76](https://github.com/tragabytes/vigia-enfermeria/issues/76) se cierra sola. Si sigue fallando, su título pasa a decir «ISCIII lleva N días sin leerse».
 - Trae también la v0.27.2 (D153), que aquí no cambia nada.
 
 **24/12/2026, última hora: núcleo v0.27.1** (D150-D152 del núcleo): si el BOCM escribe recortada una dirección larga, la IA lee la entera. Es el arreglo de los enlaces cortados de docencia, y aquí solo cambia la versión.
