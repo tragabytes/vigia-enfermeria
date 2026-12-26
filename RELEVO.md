@@ -2,6 +2,10 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**26/12/2026: núcleo v0.27.3** (D154-D157 del núcleo): el correo de una avería dice en el asunto qué fuente es, y no «Fuentes averiadas (1)». Ni el panel ni los avisos cambian.
+- **Lunes 28/12, qué mirar**: si el ISCIII se ha leído, la [#76](https://github.com/tragabytes/vigia-enfermeria/issues/76) se cierra sola. Si sigue fallando, su título pasa a decir «ISCIII lleva N días sin leerse».
+- Trae también la v0.27.2 (D153), que aquí no cambia nada.
+
 **24/12/2026, última hora: núcleo v0.27.1** (D150-D152 del núcleo): si el BOCM escribe recortada una dirección larga, la IA lee la entera. Es el arreglo de los enlaces cortados de docencia, y aquí solo cambia la versión.
 - **Ninguno estaba mal**: mirados uno a uno, el 24/12, los 12 anuncios del BOCM con enlace que siguen abiertos.
 - **Daily del 25/12, leído**: sin novedades y sin mensaje. No se leyeron AENA, en mantenimiento, ni el ISCIII, que da un error suyo desde el 23 por la tarde: a los tres días se abrió sola la incidencia [#76](https://github.com/tragabytes/vigia-enfermeria/issues/76), que se cierra sola cuando se vuelva a leer.
