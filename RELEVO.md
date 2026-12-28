@@ -6,6 +6,8 @@ Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado com�
 - **Un recordatorio**: la oposición de la Comunidad, que acaba hoy. Es solo para aprobados, y así lo dice.
 - **Cerrada la spec 003 del núcleo** (solo trabajo fijo y, en lo privado, solo empresa final): desde el 18/12 no ha llegado ningún aviso de ePreselec ni ningún contrato temporal suelto. Hacia el 18/1/2027 se mira otra vez ([`tasks.md`](https://github.com/tragabytes/vigia-core/blob/main/specs/003-fijo-y-empresa-final/tasks.md)).
 
+**Pendiente de analizar con Laureano** (28/12): portales de empresas finales, EMT y otros organismos, e InfoJobs. Investigado y sin decidir, en la [spec 007 del núcleo](https://github.com/tragabytes/vigia-core/blob/main/specs/007-proximas-mejoras/spec.md).
+
 **26/12/2026: núcleo v0.27.4** (D158 del núcleo): el ISCIII ya no se lee. Su web rechaza a GitHub desde el 23/12 por la tarde, y Laureano lo desactivó. En ocho meses no dio ningún aviso; lo que publique en el BOE sigue llegando.
 - **Lo que se pierde**: si abre una bolsa y solo la anuncia en su web, el bot no se entera.
 
