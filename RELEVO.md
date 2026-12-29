@@ -2,6 +2,9 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**29/12/2026: núcleo v0.29.0** (D169-D172 del núcleo). Hoy no cambia ningún aviso. Si ePreselec o los portales de Renfe, Correos o Navantia fallan unos días, al volver se leen desde la última vez que se leyeron. Un portal nuevo se mirará entero.
+- **Por comprobar**, en el daily del 30/12: que no llegan de golpe ofertas viejas.
+
 **28/12/2026, [daily](https://github.com/tragabytes/vigia-enfermeria/actions/runs/52252615575) leído: bien.** Sin novedades. Las 15 fuentes se leyeron sin errores, también AENA, que estaba en mantenimiento.
 - **Un recordatorio**: la oposición de la Comunidad, que acaba hoy. Es solo para aprobados, y así lo dice.
 - **Cerrada la spec 003 del núcleo** (solo trabajo fijo y, en lo privado, solo empresa final): desde el 18/12 no ha llegado ningún aviso de ePreselec ni ningún contrato temporal suelto. Hacia el 18/1/2027 se mira otra vez ([`tasks.md`](https://github.com/tragabytes/vigia-core/blob/main/specs/003-fijo-y-empresa-final/tasks.md)).
