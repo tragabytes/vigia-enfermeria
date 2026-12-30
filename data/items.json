@@ -1,5 +1,37 @@
 [
   {
+    "id_hash": "ecc83ae2d53f48a6",
+    "source": "codem",
+    "url": "https://www.codem.es/Canales/Ficha.aspx?IdMenu=8babeabd-7261-4fab-9bf1-7858b1ebbfb9&Cod=55baaf30-d1dc-4ccd-bab6-ed11caa409b0&Idioma=es-ES",
+    "titulo": "El Banco de España convoca cuatro plazas fijas de Enfermería del Trabajo",
+    "fecha": "2026-12-30",
+    "categoria": "oposicion",
+    "first_seen_at": "2026-12-30T15:55:04.762649",
+    "summary": "Banco de España convoca 4 plazas fijas de Enfermería del Trabajo (nivel 14, grupo directivo). Concurso-examen: test eliminatorio + méritos. Tasa 24 €. Plazo hasta 26/01/2027 a las 14:00h.",
+    "is_relevant": true,
+    "relevance_reason": "Convocatoria de 4 plazas fijas de Enfermería del Trabajo en el Banco de España, División de Prevención de Riesgos Laborales, con exigencia expresa del título de Especialista en Enfermería del Trabajo.",
+    "process_type": "oposicion",
+    "organismo": "Banco de España",
+    "centro": "División de Prevención de Riesgos Laborales y Medioambientales",
+    "plazas": 4,
+    "deadline_inscripcion": "2027-01-26",
+    "fecha_publicacion_oficial": "2026-12-30",
+    "tasas_eur": 24.0,
+    "url_bases": "https://www.codem.es/Canales/Ficha.aspx?IdMenu=8babeabd-7261-4fab-9bf1-7858b1ebbfb9&Cod=55baaf30-d1dc-4ccd-bab6-ed11caa409b0&Idioma=es-ES",
+    "url_inscripcion": "https://www.bde.es",
+    "requisitos_clave": [
+      "Título de Especialista en Enfermería del Trabajo (o equivalente homologado)",
+      "Colegiación como ejerciente en colegio oficial de enfermería español (o declaración jurada de cumplir condiciones)",
+      "Mayoría de edad",
+      "Cumplir requisitos de nacionalidad o residencia establecidos en las bases"
+    ],
+    "fase": "convocatoria",
+    "next_action": "Inscribirse telemáticamente en la web del Banco de España (seleccion@bde.es) y abonar 24 € antes del 26/01/2027 a las 14:00h.",
+    "confidence": 0.95,
+    "enriched_at": "2026-12-30T15:55:15.447705+00:00",
+    "enriched_version": 6
+  },
+  {
     "id_hash": "6aa66ec43b23dc98",
     "source": "cm_ficha_enfermeria",
     "url": "https://www.comunidad.madrid/empleo/diplomado-enfermeria-trabajo",
