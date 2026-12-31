@@ -2,8 +2,14 @@
 
 Para arrancar una sesión: lee primero el `RELEVO.md` de vigia-core (estado común) y luego esto.
 
+**31/12/2026: núcleo v0.30.0** (spec 006, historia 5; D173-D184 del núcleo): el aviso de una plaza que se puede pedir dice en una línea 💶 qué tipo de plaza es y cuánto se cobra. El panel dice lo mismo, con la frase de la que sale. Lo aprobó Laureano después de ver los avisos («Publícala»).
+- **De dónde sale la cifra**: de las bases o del anuncio. Si no la dan y la plaza es del SERMAS o del personal laboral de la Comunidad, de la tabla oficial del BOCM, con su año. La de 2027 sale hacia el 9 de febrero, y se cambia a mano (`MANTENIMIENTO.md` §9 del núcleo).
+- **Lee también las bases que enlaza la web del Colegio**, como las del Banco de España.
+- **No llegan más mensajes**: 85 antes y 85 después, con los 84 días guardados.
+- **Por comprobar**, en las cinco convocatorias siguientes: que la cifra es el sueldo. **Si sale mal una sola, se quitan las cifras** y se quedan el tipo de plaza y el enlace.
+
 **29/12/2026: núcleo v0.29.0** (D169-D172 del núcleo). Hoy no cambia ningún aviso. Si ePreselec o los portales de Renfe, Correos o Navantia fallan unos días, al volver se leen desde la última vez que se leyeron. Un portal nuevo se mirará entero.
-- **Por comprobar**, en el daily del 30/12: que no llegan de golpe ofertas viejas.
+- **Comprobado** en los dailies del 30 y el 31/12: no llegó ninguna oferta vieja.
 
 **28/12/2026, [daily](https://github.com/tragabytes/vigia-enfermeria/actions/runs/52252615575) leído: bien.** Sin novedades. Las 15 fuentes se leyeron sin errores, también AENA, que estaba en mantenimiento.
 - **Un recordatorio**: la oposición de la Comunidad, que acaba hoy. Es solo para aprobados, y así lo dice.
