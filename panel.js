@@ -418,6 +418,8 @@ function leido(d, t) {
   return h('details', null, h('summary', null, h('span', null, sinHttp(dice), d.s && h('i', null, ` · ${d.s}`))),
     ...d.f.map((x) => h('q', null, ...conEnlaces(x))));
 }
+// Qué tipo de plaza es y cuánto se cobra. Lo que no dicen no tiene frase que enseñar.
+const cobra = (d) => [d.f ? leido(d) : h('div', null, d.t), fuera('Verlo allí', d.u)];
 const fuera = (t, url, clase) => enlace(url) && h('a', { class: clase, href: url, target: '_blank', rel: 'noopener' }, t);
 const viva = (p) => p.estado === 'abierta' || p.estado === 'sinfecha';
 const faltanBases = (p) => p.sin_leer && (viva(p) || p.estado === 'venir' || p.color === 'duda');
@@ -430,6 +432,7 @@ function pintaDetalle(p) {
   const L = p.leido || {}, euros = p.tasa != null && (p.tasa ? `${p.tasa.toFixed(2).replace('.00', '').replace('.', ',')} €` : 'Gratis');
   const datos = [
     dato('Plazas', p.estado !== 'venir' && p.plazas && String(p.plazas)),
+    ...(p.cobra ? [dato('Tipo de plaza', ...cobra(p.cobra.plaza)), dato('Sueldo', ...cobra(p.cobra.sueldo))] : []),
     dato('Piden', ...(L.exige ? L.exige.map((x) => leido(x)) : (p.requisitos || []).map((r) => h('div', null, r)))),
     dato('Tasa', L.tasa ? leido(L.tasa, euros) : euros),
     dato('Se pide', p.manda && L.donde && leido(L.donde)),

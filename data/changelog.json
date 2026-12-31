@@ -1,5 +1,13 @@
 [
   {
+    "date": "2026-12-31",
+    "commit": "c07ea25",
+    "kind": "feat",
+    "scope": "",
+    "title": "el aviso dice cuánto se cobra y qué tipo de plaza es (núcleo v0.30.0) (#85)",
+    "body": "Spec 006 del núcleo, historia 5 (D173-D184): el aviso de una plaza que se puede pedir dice qué tipo de plaza es y cuánto se cobra, y el panel dice lo mismo. Laureano vio los avisos y dijo «Publícala» (31/12/2026)."
+  },
+  {
     "date": "2026-12-22",
     "commit": "f42eeb0",
     "kind": "feat",
