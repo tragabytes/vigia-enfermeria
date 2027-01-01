@@ -2,11 +2,14 @@
   {
     "name": "aena",
     "url": "https://empleo.aena.es/empleo/PFSrv?accion=inicio",
-    "status": "ok",
-    "code": 200,
-    "detail": "",
-    "last_probe_at": "2026-12-31T16:13:41.036305+00:00",
-    "total_hits": 0
+    "status": "error",
+    "code": 404,
+    "detail": "Not Found",
+    "last_probe_at": "2027-01-01T08:12:21.455303+00:00",
+    "total_hits": 0,
+    "dias_fallando": 1,
+    "fallando_desde": "2027-01-01",
+    "ultimo_error": "404 Client Error: Not Found for url: https://portales.aena.es/mantenimiento.htmlempleo/PFSrv?accion=inicio"
   },
   {
     "name": "bocm",
@@ -14,7 +17,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-31T16:13:41.036305+00:00",
+    "last_probe_at": "2027-01-01T08:12:21.455303+00:00",
     "total_hits": 18,
     "leida_hoy": true
   },
@@ -24,7 +27,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-31T16:13:41.036305+00:00",
+    "last_probe_at": "2027-01-01T08:12:21.455303+00:00",
     "total_hits": 16,
     "leida_hoy": true
   },
@@ -34,7 +37,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-31T16:13:41.036305+00:00",
+    "last_probe_at": "2027-01-01T08:12:21.455303+00:00",
     "total_hits": 1
   },
   {
@@ -43,7 +46,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-31T16:13:41.036305+00:00",
+    "last_probe_at": "2027-01-01T08:12:21.455303+00:00",
     "total_hits": 1,
     "leida_hoy": true
   },
@@ -53,7 +56,7 @@
     "status": "unknown",
     "code": null,
     "detail": "sin probe en este run",
-    "last_probe_at": "2026-12-31T16:13:41.036305+00:00",
+    "last_probe_at": "2027-01-01T08:12:21.455303+00:00",
     "total_hits": 2
   },
   {
@@ -62,7 +65,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-31T16:13:41.036305+00:00",
+    "last_probe_at": "2027-01-01T08:12:21.455303+00:00",
     "total_hits": 32,
     "leida_hoy": true
   },
@@ -72,27 +75,27 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-31T16:13:41.036305+00:00",
+    "last_probe_at": "2027-01-01T08:12:21.455303+00:00",
     "total_hits": 5,
     "leida_hoy": true
   },
   {
     "name": "comunidad_madrid",
     "url": "https://sede.comunidad.madrid",
-    "status": "ok",
+    "status": "error",
     "code": 200,
-    "detail": "",
-    "last_probe_at": "2026-12-31T16:13:41.036305+00:00",
+    "detail": "content-check falló: HTTPSConnectionPool(host='sede.comunidad.madrid', port=443): Read timed out. (read timeout=15)",
+    "last_probe_at": "2027-01-01T08:12:21.455303+00:00",
     "total_hits": 55,
     "leida_hoy": true
   },
   {
     "name": "datos_madrid",
     "url": "https://datos.madrid.es/api/3/action/status_show",
-    "status": "error",
-    "code": null,
-    "detail": "HTTPSConnectionPool(host='datos.madrid.es', port=443): Read timed out. (read timeout=10)",
-    "last_probe_at": "2026-12-31T16:13:41.036305+00:00",
+    "status": "ok",
+    "code": 200,
+    "detail": "",
+    "last_probe_at": "2027-01-01T08:12:21.455303+00:00",
     "total_hits": 2,
     "leida_hoy": true
   },
@@ -102,7 +105,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-31T16:13:41.036305+00:00",
+    "last_probe_at": "2027-01-01T08:12:21.455303+00:00",
     "total_hits": 56
   },
   {
@@ -111,7 +114,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-31T16:13:41.036305+00:00",
+    "last_probe_at": "2027-01-01T08:12:21.455303+00:00",
     "total_hits": 0
   },
   {
@@ -120,7 +123,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-31T16:13:41.036305+00:00",
+    "last_probe_at": "2027-01-01T08:12:21.455303+00:00",
     "total_hits": 1,
     "leida_hoy": true
   },
@@ -130,7 +133,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-31T16:13:41.036305+00:00",
+    "last_probe_at": "2027-01-01T08:12:21.455303+00:00",
     "total_hits": 2,
     "leida_hoy": true
   },
@@ -140,7 +143,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-31T16:13:41.036305+00:00",
+    "last_probe_at": "2027-01-01T08:12:21.455303+00:00",
     "total_hits": 2,
     "leida_hoy": true
   },
@@ -150,7 +153,7 @@
     "status": "ok",
     "code": 200,
     "detail": "",
-    "last_probe_at": "2026-12-31T16:13:41.036305+00:00",
+    "last_probe_at": "2027-01-01T08:12:21.455303+00:00",
     "total_hits": 3
   }
 ]
